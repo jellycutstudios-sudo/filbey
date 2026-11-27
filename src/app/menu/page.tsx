@@ -17,21 +17,21 @@ export const metadata: Metadata = {
     'lotus biscoff shake',
     'Filbey price list',
   ],
-  alternates: { canonical: 'https://thefilbey.com/menu' },
+  alternates: { canonical: 'https://www.filbey.in/menu' },
   openGraph: {
     type: 'website',
-    url: 'https://thefilbey.com/menu',
+    url: 'https://www.filbey.in/menu',
     title: 'Dine-In Menu - Filbey Fried Chicken & Burgers Chennai',
     description:
       'Explore our full dine-in menu featuring 100% Halal crispy fried chicken, dynamite burgers, loaded fries, and specialty shakes.',
-    images: [{ url: 'https://thefilbey.com/about-filbey-storefront.jpg', width: 1200, height: 900, alt: 'Filbey Menu' }],
+    images: [{ url: 'https://www.filbey.in/about-filbey-storefront.jpg', width: 1200, height: 900, alt: 'Filbey Menu' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Dine-In Menu - Filbey Fried Chicken & Burgers Chennai',
     description:
       'Explore our full dine-in menu featuring 100% Halal chicken, dynamite wings, loaded fries, classic burgers, and signature shakes.',
-    images: ['https://thefilbey.com/about-filbey-storefront.jpg'],
+    images: ['https://www.filbey.in/about-filbey-storefront.jpg'],
   },
 };
 

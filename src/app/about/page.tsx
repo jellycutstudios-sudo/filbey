@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     'Halal Restaurant OMR',
     'Filbey Chennai Story',
   ],
-  alternates: { canonical: 'https://thefilbey.com/about' },
+  alternates: { canonical: 'https://www.filbey.in/about' },
   openGraph: {
-    url: 'https://thefilbey.com/about',
+    url: 'https://www.filbey.in/about',
     title: 'About Us - Filbey Fried Chicken & Burgers',
     description:
       'Discover the story of Filbey Chennai. Home to the best crispy fried chicken and handcrafted burgers in the city, made fresh daily with 100% Halal certified ingredients.',

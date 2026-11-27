@@ -14,21 +14,21 @@ export const metadata: Metadata = {
     'fried chicken home delivery Chennai',
     'Filbey online order',
   ],
-  alternates: { canonical: 'https://thefilbey.com/order' },
+  alternates: { canonical: 'https://www.filbey.in/order' },
   openGraph: {
     type: 'website',
-    url: 'https://thefilbey.com/order',
+    url: 'https://www.filbey.in/order',
     title: 'Order Online - Direct Home Delivery | Filbey Chennai',
     description:
       'Direct doorstep delivery in Perungudi, OMR, Chennai. 100% Halal crispy fried chicken, dynamite burgers & shakes. Free delivery on ₹499+.',
-    images: [{ url: 'https://thefilbey.com/about-filbey-storefront.jpg', width: 1200, height: 900, alt: 'Order Filbey Online' }],
+    images: [{ url: 'https://www.filbey.in/about-filbey-storefront.jpg', width: 1200, height: 900, alt: 'Order Filbey Online' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Order Online - Direct Home Delivery | Filbey Chennai',
     description:
       'Direct doorstep delivery in Perungudi, OMR, Chennai. Free delivery on ₹499+ & ₹30 OFF on your 1st direct order.',
-    images: ['https://thefilbey.com/about-filbey-storefront.jpg'],
+    images: ['https://www.filbey.in/about-filbey-storefront.jpg'],
   },
   robots: { index: true, follow: true },
 };

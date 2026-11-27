@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://thefilbey.com/sitemap.xml',
+    sitemap: 'https://www.filbey.in/sitemap.xml',
   };
 }

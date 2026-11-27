@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://thefilbey.com"),
+  metadataBase: new URL("https://www.filbey.in"),
   title: {
     default: "Filbey - A Little Crunch. A Lot of Comfort!",
     template: "%s | Filbey Fried Chicken & Burgers",
@@ -52,14 +52,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://thefilbey.com/",
+    url: "https://www.filbey.in/",
     siteName: "Filbey Fried Chicken & Burgers",
     title: "Filbey - A Little Crunch. A Lot of Comfort!",
     description:
       "Welcome to Filbey Fried Chicken & Burgers in Chennai! 100% Halal certified. Signature crispy fried chicken, dynamite burgers, loaded fries & shakes in Perungudi, OMR.",
     images: [
       {
-        url: "https://thefilbey.com/about-filbey-storefront.jpg",
+        url: "https://www.filbey.in/about-filbey-storefront.jpg",
         width: 1200,
         height: 900,
         alt: "Filbey Fried Chicken & Burgers Storefront Perungudi Chennai",
@@ -71,10 +71,10 @@ export const metadata: Metadata = {
     title: "Filbey - A Little Crunch. A Lot of Comfort!",
     description:
       "Signature crispy fried chicken, dynamite burgers, loaded fries & shakes in Perungudi, OMR Chennai. 100% Halal certified.",
-    images: ["https://thefilbey.com/about-filbey-storefront.jpg"],
+    images: ["https://www.filbey.in/about-filbey-storefront.jpg"],
   },
   alternates: {
-    canonical: "https://thefilbey.com/",
+    canonical: "https://www.filbey.in/",
   },
   manifest: "/manifest.webmanifest",
   appleWebApp: {
@@ -103,9 +103,9 @@ const restaurantJsonLd = {
   alternateName: "Filbey Chennai",
   description:
     "Filbey is Chennai's top-rated destination for 100% Halal crispy fried chicken, dynamite burgers, loaded fries, and specialty milkshakes, located on OMR, Perungudi.",
-  image: "https://thefilbey.com/about-filbey-storefront.jpg",
-  "@id": "https://thefilbey.com/#restaurant",
-  url: "https://thefilbey.com/",
+  image: "https://www.filbey.in/about-filbey-storefront.jpg",
+  "@id": "https://www.filbey.in/#restaurant",
+  url: "https://www.filbey.in/",
   telephone: "+91 81223 56144",
   priceRange: "₹₹ (₹150 - ₹500)",
   currenciesAccepted: "INR",
@@ -119,8 +119,8 @@ const restaurantJsonLd = {
     "Milkshakes",
     "Wraps",
   ],
-  hasMenu: "https://thefilbey.com/menu",
-  menu: "https://thefilbey.com/menu",
+  hasMenu: "https://www.filbey.in/menu",
+  menu: "https://www.filbey.in/menu",
   acceptsReservations: "False",
   address: {
     "@type": "PostalAddress",
@@ -172,7 +172,7 @@ const restaurantJsonLd = {
     "@type": "OrderAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate: "https://thefilbey.com/order",
+      urlTemplate: "https://www.filbey.in/order",
       inLanguage: "en-IN",
       actionPlatform: [
         "http://schema.org/DesktopWebPlatform",
