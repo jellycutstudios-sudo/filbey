@@ -1,0 +1,501 @@
+import fs from 'fs';
+import path from 'path';
+
+export interface PetpoojaTax {
+  taxid: string;
+  taxname: string;
+  tax: string; // e.g. "2.5"
+  taxtype?: string;
+  active?: string;
+}
+
+export interface PetpoojaVariation {
+  variationid?: string;
+  id?: string;
+  name: string;
+  price: string;
+  active?: string;
+  itemallowaddon?: string;
+  addon?: Array<{
+    addon_group_id: string;
+    addon_item_selection_min?: string;
+    addon_item_selection_max?: string;
+  }>;
+}
+
+export interface PetpoojaAddonGroupItem {
+  addonitemid: string;
+  addonitem_name: string;
+  addonitem_price: string;
+  active?: string;
+}
+
+export interface PetpoojaAddonGroup {
+  addongroupid: string;
+  addongroup_name: string;
+  active?: string;
+  addongroupitems?: PetpoojaAddonGroupItem[];
+}
+
+export interface PetpoojaMenuItem {
+  itemid: string;
+  itemname: string;
+  price: string;
+  active?: string;
+  item_tax?: string; // comma-separated tax IDs, e.g. "11213,20375"
+  itemallowvariation?: string;
+  variation?: PetpoojaVariation[];
+  itemallowaddon?: string;
+  addon?: Array<{
+    addon_group_id: string;
+    addon_item_selection_min?: string;
+    addon_item_selection_max?: string;
+  }>;
+}
+
+export interface PetpoojaMenuPayload {
+  success?: string;
+  restaurants?: Array<{
+    restaurantid?: string;
+    details?: {
+      menusharingcode?: string;
+      restaurantname?: string;
+      address?: string;
+      contact?: string;
+    };
+  }>;
+  categories?: Array<{
+    categoryid: string;
+    categoryname: string;
+    active?: string;
+  }>;
+  items?: PetpoojaMenuItem[];
+  addongroups?: PetpoojaAddonGroup[];
+  taxes?: PetpoojaTax[];
+  discounts?: Array<{
+    discountid: string;
+    discountname: string;
+    discounttype: string;
+    discount: string;
+    active?: string;
+  }>;
+  receivedAt?: string;
+}
+
+const TMP_MENU_PATH = '/tmp/petpooja-menu.json';
+const REPO_MENU_PATH = path.join(process.cwd(), 'src', 'data', 'petpooja-menu.json');
+const TMP_STOCK_PATH = '/tmp/petpooja-stock.json';
+const TMP_STORE_STATUS_PATH = '/tmp/petpooja-store-status.json';
+const TMP_CALLBACKS_PATH = '/tmp/petpooja-callbacks.json';
+
+let inMemoryMenu: PetpoojaMenuPayload | null = null;
+
+export function saveSyncedMenu(menu: PetpoojaMenuPayload): void {
+  const withTimestamp: PetpoojaMenuPayload = {
+    ...menu,
+    receivedAt: new Date().toISOString(),
+  };
+  inMemoryMenu = withTimestamp;
+  try {
+    fs.writeFileSync(TMP_MENU_PATH, JSON.stringify(withTimestamp, null, 2), 'utf-8');
+  } catch {
+    // ignore /tmp write errors
+  }
+  try {
+    fs.writeFileSync(REPO_MENU_PATH, JSON.stringify(withTimestamp, null, 2), 'utf-8');
+  } catch {
+    // expected on read-only serverless environments like Vercel
+  }
+}
+
+export function getSyncedMenu(): PetpoojaMenuPayload | null {
+  if (inMemoryMenu) return inMemoryMenu;
+  for (const filePath of [TMP_MENU_PATH, REPO_MENU_PATH]) {
+    try {
+      if (fs.existsSync(filePath)) {
+        const raw = fs.readFileSync(filePath, 'utf-8');
+        const parsed = JSON.parse(raw) as PetpoojaMenuPayload;
+        inMemoryMenu = parsed;
+        return parsed;
+      }
+    } catch {
+      // ignore parse errors
+    }
+  }
+  return null;
+}
+
+export function saveStockUpdate(update: Record<string, unknown>): void {
+  try {
+    const existing = fs.existsSync(TMP_STOCK_PATH)
+      ? JSON.parse(fs.readFileSync(TMP_STOCK_PATH, 'utf-8'))
+      : [];
+    const list = Array.isArray(existing) ? existing : [];
+    list.unshift({ ...update, receivedAt: new Date().toISOString() });
+    fs.writeFileSync(TMP_STOCK_PATH, JSON.stringify(list.slice(0, 50), null, 2), 'utf-8');
+  } catch {
+    // ignore
+  }
+}
+
+export function getStoreStatusState(): { store_status: string; turn_on_time?: string; reason?: string } {
+  try {
+    if (fs.existsSync(TMP_STORE_STATUS_PATH)) {
+      return JSON.parse(fs.readFileSync(TMP_STORE_STATUS_PATH, 'utf-8'));
+    }
+  } catch {
+    // ignore
+  }
+  return { store_status: '1' };
+}
+
+export function setStoreStatusState(state: { store_status: string; turn_on_time?: string; reason?: string }): void {
+  try {
+    fs.writeFileSync(TMP_STORE_STATUS_PATH, JSON.stringify(state, null, 2), 'utf-8');
+  } catch {
+    // ignore
+  }
+}
+
+export function saveOrderCallback(payload: Record<string, unknown>): void {
+  try {
+    const existing = fs.existsSync(TMP_CALLBACKS_PATH)
+      ? JSON.parse(fs.readFileSync(TMP_CALLBACKS_PATH, 'utf-8'))
+      : [];
+    const list = Array.isArray(existing) ? existing : [];
+    list.unshift({ ...payload, receivedAt: new Date().toISOString() });
+    fs.writeFileSync(TMP_CALLBACKS_PATH, JSON.stringify(list.slice(0, 50), null, 2), 'utf-8');
+  } catch {
+    // ignore
+  }
+}
+
+export function getOrderCallbacks(): Array<Record<string, unknown>> {
+  try {
+    if (fs.existsSync(TMP_CALLBACKS_PATH)) {
+      return JSON.parse(fs.readFileSync(TMP_CALLBACKS_PATH, 'utf-8'));
+    }
+  } catch {
+    // ignore
+  }
+  return [];
+}
+
+function normalizeName(name: string): string {
+  return name.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+export interface IncomingCartItem {
+  id?: string;
+  name: string;
+  priceLabel?: string;
+  price: number;
+  quantity: number;
+  petpoojaItemId?: string;
+  variationId?: string;
+  variationName?: string;
+  addons?: Array<{
+    id?: string;
+    name: string;
+    price: number;
+    quantity?: number;
+    groupId?: string | number;
+    groupName?: string;
+  }>;
+  itemDiscount?: number;
+}
+
+export interface IncomingOrderRequest {
+  orderID?: string;
+  customer: {
+    name: string;
+    phone: string;
+    email?: string;
+    address: string;
+    latitude?: number | string;
+    longitude?: number | string;
+  };
+  items: IncomingCartItem[];
+  subtotal: number;
+  discount?: number;
+  discountType?: 'F' | 'P';
+  deliveryFee?: number;
+  packingCharges?: number;
+  gstAmount: number;
+  total: number;
+  paymentType?: 'COD' | 'CARD' | 'ONLINE';
+  instructions?: string;
+  scheduledSlot?: string | null;
+}
+
+export function getPetpoojaConfig() {
+  return {
+    appKey: process.env.PETPOOJA_APP_KEY || '',
+    appSecret: process.env.PETPOOJA_APP_SECRET || '',
+    accessToken: process.env.PETPOOJA_ACCESS_TOKEN || '',
+    restID: process.env.PETPOOJA_REST_ID || 'vgmk01irnu',
+    baseUrl:
+      process.env.PETPOOJA_BASE_URL ||
+      'https://qle1yy2ydc.execute-api.ap-southeast-1.amazonaws.com/V1',
+    callbackUrl:
+      process.env.PETPOOJA_CALLBACK_URL ||
+      'https://www.filbey.in/api/petpooja/order-status',
+  };
+}
+
+function formatISTDateTime(date: Date): { dateStr: string; timeStr: string; fullStr: string } {
+  // Format in Asia/Kolkata (IST)
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).formatToParts(date);
+
+  const get = (type: string) => parts.find((p) => p.type === type)?.value || '00';
+  const dateStr = `${get('year')}-${get('month')}-${get('day')}`;
+  const timeStr = `${get('hour')}:${get('minute')}:${get('second')}`;
+  return { dateStr, timeStr, fullStr: `${dateStr} ${timeStr}` };
+}
+
+export function buildPetpoojaSaveOrderPayload(input: IncomingOrderRequest) {
+  const cfg = getPetpoojaConfig();
+  const syncedMenu = getSyncedMenu();
+  const now = formatISTDateTime(new Date());
+
+  const clientOrderID =
+    input.orderID || `FIL-${Date.now().toString().slice(-6)}-${Math.floor(100 + Math.random() * 900)}`;
+
+  // Resolve taxes from synced menu if available, otherwise fallback to standard 2.5% CGST + 2.5% SGST
+  const menuTaxes = syncedMenu?.taxes || [];
+  const cgstTaxObj = menuTaxes.find((t) => t.taxname?.toUpperCase().includes('CGST') && t.active !== '0');
+  const sgstTaxObj = menuTaxes.find((t) => t.taxname?.toUpperCase().includes('SGST') && t.active !== '0');
+
+  const cgstRate = cgstTaxObj ? parseFloat(cgstTaxObj.tax) || 2.5 : 2.5;
+  const sgstRate = sgstTaxObj ? parseFloat(sgstTaxObj.tax) || 2.5 : 2.5;
+  const cgstId = cgstTaxObj?.taxid || '11213';
+  const sgstId = sgstTaxObj?.taxid || '20375';
+
+  let totalCgst = 0;
+  let totalSgst = 0;
+
+  const orderItems = input.items.map((item) => {
+    const matchedMenuItem = syncedMenu?.items?.find(
+      (m) =>
+        (item.petpoojaItemId && m.itemid === item.petpoojaItemId) ||
+        normalizeName(m.itemname) === normalizeName(item.name)
+    );
+
+    const itemId = item.petpoojaItemId || matchedMenuItem?.itemid || item.id || item.name;
+
+    // Match variation if priceLabel or variationName is provided
+    let variationId = item.variationId || '';
+    let variationName = item.variationName || item.priceLabel || '';
+    if (!variationId && variationName && matchedMenuItem?.variation?.length) {
+      const matchedVar = matchedMenuItem.variation.find(
+        (v) => normalizeName(v.name) === normalizeName(variationName)
+      );
+      if (matchedVar) {
+        variationId = matchedVar.variationid || matchedVar.id || '';
+        variationName = matchedVar.name;
+      }
+    }
+
+    // Match addons
+    const addonDetails = (item.addons || []).map((addon) => {
+      let addonId = addon.id || '';
+      let groupId = addon.groupId ?? '';
+      let groupName = addon.groupName || 'Add-ons';
+
+      if ((!addonId || !groupId) && syncedMenu?.addongroups?.length) {
+        for (const grp of syncedMenu.addongroups) {
+          const found = grp.addongroupitems?.find(
+            (ai) => normalizeName(ai.addonitem_name) === normalizeName(addon.name)
+          );
+          if (found) {
+            addonId = addonId || found.addonitemid;
+            groupId = groupId || grp.addongroupid;
+            groupName = grp.addongroup_name || groupName;
+            break;
+          }
+        }
+      }
+
+      return {
+        id: String(addonId || addon.name),
+        name: addon.name,
+        group_name: groupName,
+        price: Number(addon.price).toFixed(2),
+        group_id: groupId ? Number(groupId) || groupId : 0,
+        quantity: String(addon.quantity || 1),
+      };
+    });
+
+    const addonsUnitTotal = (item.addons || []).reduce(
+      (sum, a) => sum + Number(a.price) * Number(a.quantity || 1),
+      0
+    );
+    const unitPriceWithAddons = Number(item.price) + addonsUnitTotal;
+    const itemDiscount = Number(item.itemDiscount || 0);
+    const finalUnitPrice = Math.max(0, unitPriceWithAddons - itemDiscount);
+    const lineTaxable = finalUnitPrice * item.quantity;
+
+    const itemCgst = Number(((lineTaxable * cgstRate) / 100).toFixed(2));
+    const itemSgst = Number(((lineTaxable * sgstRate) / 100).toFixed(2));
+    totalCgst += itemCgst;
+    totalSgst += itemSgst;
+
+    return {
+      id: String(itemId),
+      name: matchedMenuItem?.itemname || item.name,
+      tax_inclusive: false,
+      gst_liability: 'restaurant',
+      item_tax: [
+        {
+          id: cgstId,
+          name: 'CGST',
+          tax_percentage: String(cgstRate),
+          amount: itemCgst.toFixed(2),
+        },
+        {
+          id: sgstId,
+          name: 'SGST',
+          tax_percentage: String(sgstRate),
+          amount: itemSgst.toFixed(2),
+        },
+      ],
+      item_discount: itemDiscount > 0 ? itemDiscount.toFixed(2) : '',
+      price: unitPriceWithAddons.toFixed(2),
+      final_price: finalUnitPrice.toFixed(2),
+      quantity: String(item.quantity),
+      description: '',
+      variation_name: variationName,
+      variation_id: String(variationId),
+      AddonItem: {
+        details: addonDetails,
+      },
+    };
+  });
+
+  const computedTaxTotal = Number((totalCgst + totalSgst).toFixed(2));
+  const taxTotal = input.gstAmount > 0 ? Number(input.gstAmount.toFixed(2)) : computedTaxTotal;
+  const discountTotal = Number(input.discount || 0);
+  const deliveryCharges = Number(input.deliveryFee || 0);
+  const packingCharges = Number(input.packingCharges || 0);
+
+  return {
+    app_key: cfg.appKey,
+    app_secret: cfg.appSecret,
+    access_token: cfg.accessToken,
+    orderinfo: {
+      OrderInfo: {
+        Restaurant: {
+          details: {
+            res_name: 'Filbey Fried Chicken & Burgers',
+            address: '2nd Main Rd, Perungudi, OMR, Chennai 600096',
+            contact_information: '8122356144',
+            restID: cfg.restID,
+          },
+        },
+        Customer: {
+          details: {
+            email: input.customer.email || '',
+            name: input.customer.name,
+            address: input.customer.address,
+            phone: input.customer.phone,
+            latitude: input.customer.latitude ? String(input.customer.latitude) : '12.959542',
+            longitude: input.customer.longitude ? String(input.customer.longitude) : '80.244252',
+          },
+        },
+        Order: {
+          details: {
+            orderID: clientOrderID,
+            preorder_date: now.dateStr,
+            preorder_time: now.timeStr,
+            service_charge: '0',
+            sc_tax_amount: '0',
+            delivery_charges: deliveryCharges.toFixed(2),
+            dc_tax_percentage: '0',
+            dc_tax_amount: '0',
+            dc_gst_details: [
+              { gst_liable: 'vendor', amount: '0' },
+              { gst_liable: 'restaurant', amount: '0' },
+            ],
+            packing_charges: packingCharges.toFixed(2),
+            pc_tax_amount: '0',
+            pc_tax_percentage: '0',
+            pc_gst_details: [
+              { gst_liable: 'vendor', amount: '0' },
+              { gst_liable: 'restaurant', amount: '0' },
+            ],
+            order_type: 'H',
+            advanced_order: input.scheduledSlot ? 'Y' : 'N',
+            urgent_order: false,
+            urgent_time: 20,
+            payment_type: input.paymentType || 'COD',
+            table_no: '',
+            no_of_persons: '0',
+            discount_total: discountTotal > 0 ? discountTotal.toFixed(2) : '0',
+            tax_total: taxTotal.toFixed(2),
+            discount_type: input.discountType || 'F',
+            total: Number(input.total).toFixed(2),
+            description: [
+              input.instructions || '',
+              input.scheduledSlot ? `Scheduled: ${input.scheduledSlot}` : '',
+            ]
+              .filter(Boolean)
+              .join(' | '),
+            created_on: now.fullStr,
+            enable_delivery: 1,
+            min_prep_time: 20,
+            callback_url: cfg.callbackUrl,
+            collect_cash: (input.paymentType || 'COD') === 'COD' ? Number(input.total).toFixed(2) : '0',
+          },
+        },
+        OrderItem: {
+          details: orderItems,
+        },
+        Tax: {
+          details: [
+            {
+              id: cgstId,
+              title: 'CGST',
+              type: 'P',
+              price: String(cgstRate),
+              tax: totalCgst.toFixed(2),
+              restaurant_liable_amt: totalCgst.toFixed(2),
+            },
+            {
+              id: sgstId,
+              title: 'SGST',
+              type: 'P',
+              price: String(sgstRate),
+              tax: totalSgst.toFixed(2),
+              restaurant_liable_amt: totalSgst.toFixed(2),
+            },
+          ],
+        },
+        ...(discountTotal > 0
+          ? {
+              Discount: {
+                details: [
+                  {
+                    id: '1',
+                    title: 'Direct Order Discount',
+                    type: input.discountType || 'F',
+                    price: discountTotal.toFixed(2),
+                  },
+                ],
+              },
+            }
+          : {}),
+      },
+      udid: '',
+      device_type: 'Web',
+    },
+  };
+}

@@ -151,6 +151,37 @@ export default function OrderConfirmation({ customer, onBack, onOrderPlaced }: O
       }),
     }).catch(err => console.warn('Could not sync order to Google Sheet:', err));
 
+    // Relay order to Petpooja POS
+    fetch('/api/petpooja/save-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        customer: {
+          name: customer.name,
+          phone: customer.phone,
+          address: fullAddressText || customer.address,
+          latitude: customer.latitude,
+          longitude: customer.longitude,
+        },
+        items: items.map(i => ({
+          id: i.id,
+          name: i.name,
+          priceLabel: i.priceLabel,
+          price: i.price,
+          quantity: i.quantity,
+        })),
+        subtotal,
+        discount,
+        discountType: 'F',
+        deliveryFee: effectiveDeliveryFee,
+        gstAmount,
+        total,
+        paymentType: 'COD',
+        instructions: customer.deliveryInstructions || customer.notes || '',
+        scheduledSlot,
+      }),
+    }).catch(err => console.warn('Could not relay order to Petpooja:', err));
+
     clearCart();
     onOrderPlaced();
   };

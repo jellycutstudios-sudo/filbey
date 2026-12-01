@@ -1,0 +1,59 @@
+import { NextRequest, NextResponse } from 'next/server';
+import {
+  buildPetpoojaSaveOrderPayload,
+  getPetpoojaConfig,
+  IncomingOrderRequest,
+} from '@/lib/petpooja';
+
+/**
+ * Relays an order to Petpooja Save Order API.
+ * Accepts either our simplified website order payload OR a raw Petpooja Save Order payload.
+ */
+export async function POST(req: NextRequest) {
+  try {
+    const body = await req.json();
+    const cfg = getPetpoojaConfig();
+
+    if (!cfg.appKey || !cfg.appSecret || !cfg.accessToken) {
+      return NextResponse.json(
+        { success: '0', message: 'Petpooja credentials are not configured in environment variables.' },
+        { status: 500 }
+      );
+    }
+
+    const payload = body?.orderinfo?.OrderInfo
+      ? {
+          ...body,
+          app_key: body.app_key || cfg.appKey,
+          app_secret: body.app_secret || cfg.appSecret,
+          access_token: body.access_token || cfg.accessToken,
+        }
+      : buildPetpoojaSaveOrderPayload(body as IncomingOrderRequest);
+
+    const saveOrderUrl = `${cfg.baseUrl.replace(/\/$/, '')}/save_order`;
+    const res = await fetch(saveOrderUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await res.json().catch(() => ({
+      success: '0',
+      message: 'Non-JSON response from Petpooja',
+    }));
+
+    return NextResponse.json(
+      {
+        ...data,
+        relayedOrderID: payload.orderinfo?.OrderInfo?.Order?.details?.orderID,
+      },
+      { status: res.ok ? 200 : res.status }
+    );
+  } catch (err) {
+    console.error('[Petpooja Save Order error]:', err);
+    return NextResponse.json(
+      { success: '0', message: 'Failed to relay order to Petpooja.' },
+      { status: 500 }
+    );
+  }
+}
