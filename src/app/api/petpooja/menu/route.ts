@@ -11,6 +11,45 @@ export async function POST(req: NextRequest) {
     const payload = (await req.json()) as PetpoojaMenuPayload;
     saveSyncedMenu(payload);
 
+    console.log(
+      '[Petpooja Menu Push]',
+      JSON.stringify({
+        restaurants: payload.restaurants?.map((r) => ({
+          id: r.restaurantid,
+          code: r.details?.menusharingcode,
+          name: r.details?.restaurantname,
+        })),
+        taxes: payload.taxes?.map((t) => ({ id: t.taxid, name: t.taxname, tax: t.tax })),
+        discounts: payload.discounts?.map((d) => ({
+          id: d.discountid,
+          name: d.discountname,
+          type: d.discounttype,
+          discount: d.discount,
+        })),
+        addongroups: payload.addongroups?.map((g) => ({
+          id: g.addongroupid,
+          name: g.addongroup_name,
+          items: g.addongroupitems?.map((ai) => ({
+            id: ai.addonitemid,
+            name: ai.addonitem_name,
+            price: ai.addonitem_price,
+          })),
+        })),
+        items: payload.items?.slice(0, 20).map((i) => ({
+          id: i.itemid,
+          name: i.itemname,
+          price: i.price,
+          tax: i.item_tax,
+          variations: i.variation?.map((v) => ({
+            id: v.variationid || v.id,
+            name: v.name,
+            price: v.price,
+          })),
+          addonGroups: i.addon?.map((a) => a.addon_group_id),
+        })),
+      })
+    );
+
     return NextResponse.json({
       success: '1',
       status: 'success',
