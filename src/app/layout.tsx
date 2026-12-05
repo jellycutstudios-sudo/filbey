@@ -4,6 +4,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { CartProvider } from "@/context/CartContext";
 import ServiceWorkerRegister from "@/components/pwa/ServiceWorkerRegister";
+import ChristmasSnow from "@/components/ChristmasSnow";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -195,7 +196,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
         />
         <script
           type="application/ld+json"
@@ -206,6 +207,7 @@ export default function RootLayout({
         <LanguageProvider>
           <CartProvider>
             {children}
+            <ChristmasSnow />
             <ServiceWorkerRegister />
           </CartProvider>
         </LanguageProvider>

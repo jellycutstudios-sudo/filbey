@@ -121,10 +121,6 @@ export default function OrderConfirmation({ customer, onBack, onOrderPlaced }: O
       scheduledSlot
     );
     const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
-    const opened = window.open(url, '_blank', 'noopener,noreferrer');
-    if (!opened || opened.closed || typeof opened.closed === 'undefined') {
-      window.location.href = url;
-    }
 
     // Record phone number so repeat orders from this number detect it
     recordOrderedPhone(customer.phone, customer.name, customer.address);
@@ -137,6 +133,7 @@ export default function OrderConfirmation({ customer, onBack, onOrderPlaced }: O
     fetch('/api/customer', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
       body: JSON.stringify({
         name: customer.name,
         phone: customer.phone,
@@ -155,6 +152,7 @@ export default function OrderConfirmation({ customer, onBack, onOrderPlaced }: O
     fetch('/api/petpooja/save-order', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
       body: JSON.stringify({
         customer: {
           name: customer.name,
@@ -184,6 +182,11 @@ export default function OrderConfirmation({ customer, onBack, onOrderPlaced }: O
 
     clearCart();
     onOrderPlaced();
+
+    const opened = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!opened || opened.closed || typeof opened.closed === 'undefined') {
+      window.location.href = url;
+    }
   };
 
   const deliverySavings = isFreeDelivery ? baseDeliveryFee : 0;
