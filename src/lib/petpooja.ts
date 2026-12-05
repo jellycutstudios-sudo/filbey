@@ -240,6 +240,7 @@ export function getPetpoojaConfig() {
     callbackUrl:
       process.env.PETPOOJA_CALLBACK_URL ||
       'https://www.filbey.in/api/petpooja/order-status',
+    proxyUrl: process.env.PETPOOJA_PROXY_URL || process.env.FIXIE_URL || '',
   };
 }
 

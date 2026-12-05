@@ -1,9 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { fetch as undiciFetch, ProxyAgent } from 'undici';
 import {
   buildPetpoojaSaveOrderPayload,
   getPetpoojaConfig,
   IncomingOrderRequest,
 } from '@/lib/petpooja';
+
+let cachedProxyUrl = '';
+let cachedProxyAgent: ProxyAgent | undefined;
+
+function getProxyAgent(proxyUrl: string): ProxyAgent | undefined {
+  if (!proxyUrl) return undefined;
+  if (proxyUrl !== cachedProxyUrl) {
+    cachedProxyUrl = proxyUrl;
+    cachedProxyAgent = new ProxyAgent(proxyUrl);
+  }
+  return cachedProxyAgent;
+}
 
 /**
  * Relays an order to Petpooja Save Order API.
@@ -31,11 +44,19 @@ export async function POST(req: NextRequest) {
       : buildPetpoojaSaveOrderPayload(body as IncomingOrderRequest);
 
     const saveOrderUrl = `${cfg.baseUrl.replace(/\/$/, '')}/save_order`;
-    const res = await fetch(saveOrderUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
+    const dispatcher = getProxyAgent(cfg.proxyUrl);
+    const res = dispatcher
+      ? await undiciFetch(saveOrderUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          dispatcher,
+        })
+      : await fetch(saveOrderUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
 
     const data = await res.json().catch(() => ({
       success: '0',
