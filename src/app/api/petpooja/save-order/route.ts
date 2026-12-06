@@ -63,10 +63,25 @@ export async function POST(req: NextRequest) {
       message: 'Non-JSON response from Petpooja',
     }));
 
+    const relayedOrderID = payload.orderinfo?.OrderInfo?.Order?.details?.orderID;
+    const logPayload = {
+      relayedOrderID,
+      restID: payload.orderinfo?.OrderInfo?.Restaurant?.details?.restID,
+      httpStatus: res.status,
+      viaProxy: Boolean(dispatcher),
+      response: data,
+    };
+
+    if (!res.ok || data?.success !== '1') {
+      console.error('[Petpooja Save Order FAILED]', JSON.stringify(logPayload));
+    } else {
+      console.log('[Petpooja Save Order OK]', JSON.stringify(logPayload));
+    }
+
     return NextResponse.json(
       {
         ...data,
-        relayedOrderID: payload.orderinfo?.OrderInfo?.Order?.details?.orderID,
+        relayedOrderID,
       },
       { status: res.ok ? 200 : res.status }
     );

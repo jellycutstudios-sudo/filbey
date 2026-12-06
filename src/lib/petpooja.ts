@@ -281,6 +281,22 @@ export function buildPetpoojaSaveOrderPayload(input: IncomingOrderRequest) {
   const cgstId = cgstTaxObj?.taxid || '11213';
   const sgstId = sgstTaxObj?.taxid || '20375';
 
+  const discountTotal = Number(input.discount || 0);
+  const deliveryCharges = Number(input.deliveryFee || 0);
+  const packingCharges = Number(input.packingCharges || 0);
+
+  const rawSubtotal = input.items.reduce((sum, item) => {
+    const addonsUnitTotal = (item.addons || []).reduce(
+      (s, a) => s + Number(a.price) * Number(a.quantity || 1),
+      0
+    );
+    const unitPriceWithAddons = Number(item.price) + addonsUnitTotal;
+    const itemDisc = Number(item.itemDiscount || 0);
+    return sum + Math.max(0, unitPriceWithAddons - itemDisc) * item.quantity;
+  }, 0);
+  const discountFactor =
+    rawSubtotal > 0 && discountTotal > 0 ? Math.max(0, (rawSubtotal - discountTotal) / rawSubtotal) : 1;
+
   let totalCgst = 0;
   let totalSgst = 0;
 
@@ -343,7 +359,7 @@ export function buildPetpoojaSaveOrderPayload(input: IncomingOrderRequest) {
     const unitPriceWithAddons = Number(item.price) + addonsUnitTotal;
     const itemDiscount = Number(item.itemDiscount || 0);
     const finalUnitPrice = Math.max(0, unitPriceWithAddons - itemDiscount);
-    const lineTaxable = finalUnitPrice * item.quantity;
+    const lineTaxable = finalUnitPrice * item.quantity * discountFactor;
 
     const itemCgst = Number(((lineTaxable * cgstRate) / 100).toFixed(2));
     const itemSgst = Number(((lineTaxable * sgstRate) / 100).toFixed(2));
@@ -384,9 +400,8 @@ export function buildPetpoojaSaveOrderPayload(input: IncomingOrderRequest) {
 
   const computedTaxTotal = Number((totalCgst + totalSgst).toFixed(2));
   const taxTotal = input.gstAmount > 0 ? Number(input.gstAmount.toFixed(2)) : computedTaxTotal;
-  const discountTotal = Number(input.discount || 0);
-  const deliveryCharges = Number(input.deliveryFee || 0);
-  const packingCharges = Number(input.packingCharges || 0);
+  const finalCgst = Number((taxTotal / 2).toFixed(2));
+  const finalSgst = Number((taxTotal - finalCgst).toFixed(2));
 
   return {
     app_key: cfg.appKey,
@@ -467,16 +482,16 @@ export function buildPetpoojaSaveOrderPayload(input: IncomingOrderRequest) {
               title: 'CGST',
               type: 'P',
               price: String(cgstRate),
-              tax: totalCgst.toFixed(2),
-              restaurant_liable_amt: totalCgst.toFixed(2),
+              tax: finalCgst.toFixed(2),
+              restaurant_liable_amt: finalCgst.toFixed(2),
             },
             {
               id: sgstId,
               title: 'SGST',
               type: 'P',
               price: String(sgstRate),
-              tax: totalSgst.toFixed(2),
-              restaurant_liable_amt: totalSgst.toFixed(2),
+              tax: finalSgst.toFixed(2),
+              restaurant_liable_amt: finalSgst.toFixed(2),
             },
           ],
         },
