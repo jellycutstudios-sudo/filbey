@@ -21,8 +21,7 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
 }
 
 function getDeliveryFee(km: number): number | null {
-  if (km <= 3.5) return 39;
-  if (km <= 6) return 59;
+  if (km <= 6) return 35;
   return null; // out of delivery range (> 6 km)
 }
 
@@ -54,7 +53,7 @@ export default function LocationCheck({ onConfirm }: LocationCheckProps) {
     let fee = getDeliveryFee(km);
     if (fee === null && km <= 6) {
       km = Math.min(km, 6);
-      fee = 59;
+      fee = 35;
     }
     if (fee === null) {
       setDetectedKm(km);
@@ -115,8 +114,8 @@ export default function LocationCheck({ onConfirm }: LocationCheckProps) {
   };
 
   const confirmManual = () => {
-    // Manual entry – assume ~3.5km (mid-range tier 2) so we charge ₹59
-    onConfirm({ distance: 3.5, fee: 59, locationName: manualArea.trim(), address: manualArea.trim() });
+    // Manual entry – flat ₹35 delivery within 6 km
+    onConfirm({ distance: 3.5, fee: 35, locationName: manualArea.trim(), address: manualArea.trim() });
   };
 
   const confirmGPS = () => {
@@ -206,7 +205,7 @@ export default function LocationCheck({ onConfirm }: LocationCheckProps) {
               <button
                 type="button"
                 id="browse-menu-skip-btn"
-                onClick={() => onConfirm({ distance: 2.0, fee: 39, locationName: 'Perungudi (Core Zone)' })}
+                onClick={() => onConfirm({ distance: 2.0, fee: 35, locationName: 'Perungudi (Core Zone)' })}
                 className="w-full py-3 px-4 bg-primary/5 hover:bg-primary/10 border border-primary/20 hover:border-primary/30 rounded-2xl text-primary font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] shadow-2xs group"
               >
                 <span className="material-symbols-outlined text-base group-hover:scale-110 transition-transform">restaurant_menu</span>
@@ -339,7 +338,7 @@ export default function LocationCheck({ onConfirm }: LocationCheckProps) {
 
         {/* Subtle Delivery Info Note */}
         <div className="inline-flex items-center justify-center gap-2 mt-4 text-xs text-stone-700 font-semibold text-center bg-white border border-stone-200 px-4 py-2 rounded-full shadow-2xs w-full sm:w-auto">
-          <span>Delivery from ₹39</span>
+          <span>Flat ₹35 delivery</span>
           <span className="text-stone-300">•</span>
           <span className="text-emerald-700 font-bold">Free delivery ₹499+</span>
           <span className="text-stone-300">•</span>

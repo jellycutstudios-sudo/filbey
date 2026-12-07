@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { saveStockUpdate } from '@/lib/petpooja';
+import { getOutOfStockItems, saveStockUpdate } from '@/lib/petpooja';
 
 /**
  * Petpooja Item / Addon In-Stock & Out-of-Stock Webhook
@@ -9,6 +9,7 @@ export async function POST(req: NextRequest) {
   try {
     const payload = (await req.json()) as Record<string, unknown>;
     saveStockUpdate(payload);
+    console.log('[Petpooja Stock Update]', JSON.stringify(payload));
 
     return NextResponse.json({
       code: 200,
@@ -26,4 +27,8 @@ export async function POST(req: NextRequest) {
       { status: 400 }
     );
   }
+}
+
+export async function GET() {
+  return NextResponse.json(getOutOfStockItems());
 }

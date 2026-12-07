@@ -85,10 +85,13 @@ export interface PetpoojaMenuPayload {
 const TMP_MENU_PATH = '/tmp/petpooja-menu.json';
 const REPO_MENU_PATH = path.join(process.cwd(), 'src', 'data', 'petpooja-menu.json');
 const TMP_STOCK_PATH = '/tmp/petpooja-stock.json';
+const TMP_OUT_OF_STOCK_PATH = '/tmp/petpooja-out-of-stock.json';
 const TMP_STORE_STATUS_PATH = '/tmp/petpooja-store-status.json';
 const TMP_CALLBACKS_PATH = '/tmp/petpooja-callbacks.json';
 
 let inMemoryMenu: PetpoojaMenuPayload | null = null;
+let inMemoryStoreStatus: { store_status: string; turn_on_time?: string; reason?: string } | null = null;
+let inMemoryOutOfStockIds: Set<string> | null = null;
 
 export function saveSyncedMenu(menu: PetpoojaMenuPayload): void {
   const withTimestamp: PetpoojaMenuPayload = {
@@ -136,12 +139,64 @@ export function saveStockUpdate(update: Record<string, unknown>): void {
   } catch {
     // ignore
   }
+
+  // Track active out-of-stock item IDs when type === 'item' (or omitted)
+  const itemType = String(update.type || 'item').toLowerCase();
+  if (itemType === 'item' && Array.isArray(update.itemID)) {
+    const currentSet = getOutOfStockItemIdSet();
+    const inStock = Boolean(update.inStock);
+    for (const rawId of update.itemID) {
+      const id = String(rawId);
+      if (inStock) currentSet.delete(id);
+      else currentSet.add(id);
+    }
+    inMemoryOutOfStockIds = currentSet;
+    try {
+      fs.writeFileSync(TMP_OUT_OF_STOCK_PATH, JSON.stringify(Array.from(currentSet)), 'utf-8');
+    } catch {
+      // ignore
+    }
+  }
+}
+
+function getOutOfStockItemIdSet(): Set<string> {
+  if (inMemoryOutOfStockIds) return new Set(inMemoryOutOfStockIds);
+  try {
+    if (fs.existsSync(TMP_OUT_OF_STOCK_PATH)) {
+      const arr = JSON.parse(fs.readFileSync(TMP_OUT_OF_STOCK_PATH, 'utf-8'));
+      if (Array.isArray(arr)) {
+        inMemoryOutOfStockIds = new Set(arr.map(String));
+        return new Set(inMemoryOutOfStockIds);
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return new Set();
+}
+
+export function getOutOfStockItems(): { outOfStockItemIds: string[]; outOfStockItemNames: string[] } {
+  const ids = Array.from(getOutOfStockItemIdSet());
+  const syncedMenu = getSyncedMenu();
+  const names: string[] = [];
+  if (ids.length > 0 && syncedMenu?.items?.length) {
+    const idSet = new Set(ids);
+    for (const item of syncedMenu.items) {
+      if (idSet.has(String(item.itemid)) && item.itemname) {
+        names.push(item.itemname);
+      }
+    }
+  }
+  return { outOfStockItemIds: ids, outOfStockItemNames: names };
 }
 
 export function getStoreStatusState(): { store_status: string; turn_on_time?: string; reason?: string } {
+  if (inMemoryStoreStatus) return inMemoryStoreStatus;
   try {
     if (fs.existsSync(TMP_STORE_STATUS_PATH)) {
-      return JSON.parse(fs.readFileSync(TMP_STORE_STATUS_PATH, 'utf-8'));
+      const parsed = JSON.parse(fs.readFileSync(TMP_STORE_STATUS_PATH, 'utf-8'));
+      inMemoryStoreStatus = parsed;
+      return parsed;
     }
   } catch {
     // ignore
@@ -150,6 +205,7 @@ export function getStoreStatusState(): { store_status: string; turn_on_time?: st
 }
 
 export function setStoreStatusState(state: { store_status: string; turn_on_time?: string; reason?: string }): void {
+  inMemoryStoreStatus = state;
   try {
     fs.writeFileSync(TMP_STORE_STATUS_PATH, JSON.stringify(state, null, 2), 'utf-8');
   } catch {

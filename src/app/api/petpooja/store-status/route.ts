@@ -21,6 +21,7 @@ export async function POST(req: NextRequest) {
         turn_on_time: body.turn_on_time || '',
         reason: body.reason || '',
       });
+      console.log('[Petpooja Store Status Updated]', JSON.stringify({ store_status: nextStatus, reason: body.reason }));
       return NextResponse.json({
         http_code: 200,
         status: 'success',
@@ -47,4 +48,8 @@ export async function POST(req: NextRequest) {
       { status: 400 }
     );
   }
+}
+
+export async function GET() {
+  return NextResponse.json(getStoreStatusState());
 }

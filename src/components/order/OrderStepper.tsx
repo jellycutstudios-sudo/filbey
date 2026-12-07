@@ -17,6 +17,7 @@ export default function OrderStepper() {
   const [customer, setCustomer] = useState<CustomerDetails | null>(null);
   const { setDeliveryInfo, scheduledSlot, setScheduledSlot } = useCart();
   const [restaurantStatus, setRestaurantStatus] = useState<OpenStatus | null>(null);
+  const [posStorePaused, setPosStorePaused] = useState<{ paused: boolean; reason?: string }>({ paused: false });
   const [showClosedModal, setShowClosedModal] = useState(false);
   const [hasInteractedWithModal, setHasInteractedWithModal] = useState(false);
 
@@ -26,9 +27,27 @@ export default function OrderStepper() {
     if (!status.isOpen && !scheduledSlot && !hasInteractedWithModal) {
       setShowClosedModal(true);
     }
+
+    const checkPosStoreStatus = async () => {
+      try {
+        const res = await fetch('/api/petpooja/store-status', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          setPosStorePaused({
+            paused: String(data.store_status) === '0',
+            reason: data.reason || '',
+          });
+        }
+      } catch {
+        // ignore network errors
+      }
+    };
+    checkPosStoreStatus();
+
     const timer = setInterval(() => {
       const updated = getRestaurantStatus();
       setRestaurantStatus(updated);
+      checkPosStoreStatus();
     }, 60_000);
     return () => clearInterval(timer);
   }, [scheduledSlot, hasInteractedWithModal]);
@@ -202,8 +221,25 @@ export default function OrderStepper() {
           </div>
         )}
 
-        {step === 'location' && <LocationCheck onConfirm={handleLocationConfirm} />}
-        {step === 'menu' && <OrderMenuClient onProceed={handleMenuProceed} />}
+        {/* ── Petpooja POS Store Paused Notice ── */}
+        {posStorePaused.paused && (
+          <div className="max-w-md mx-auto mt-4 px-4">
+            <div className="bg-rose-50 border-2 border-rose-300 rounded-2xl p-4 shadow-sm flex items-start gap-3">
+              <span className="material-symbols-outlined text-rose-600 text-2xl shrink-0">store_off</span>
+              <div>
+                <p className="text-sm font-black text-rose-950">Online Ordering Temporarily Paused</p>
+                <p className="text-xs text-rose-800 mt-0.5 leading-relaxed">
+                  {posStorePaused.reason
+                    ? posStorePaused.reason
+                    : 'Our kitchen has temporarily paused online orders due to high demand. Please check back shortly or message us on WhatsApp.'}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {!posStorePaused.paused && step === 'location' && <LocationCheck onConfirm={handleLocationConfirm} />}
+        {!posStorePaused.paused && step === 'menu' && <OrderMenuClient onProceed={handleMenuProceed} />}
         {step === 'details' && (
           <CustomerDetailsForm
             onSubmit={handleDetailsSubmit}

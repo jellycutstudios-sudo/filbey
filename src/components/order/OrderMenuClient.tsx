@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useRef } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import { MENU_DATA, MenuItem } from '@/data/menuData';
 import { useCart } from '@/context/CartContext';
 import CartDrawer from './CartDrawer';
@@ -170,12 +170,14 @@ function DishOrderRow({
   onAdd,
   onUpdateQty,
   onOpenCustomise,
+  isOutOfStock = false,
 }: {
   item: MenuItem;
   getQty: (id: string) => number;
   onAdd: (params: { id: string; name: string; priceLabel?: string; price: number; isVeg?: boolean; isSpicy?: boolean }) => void;
   onUpdateQty: (id: string, qty: number) => void;
   onOpenCustomise: (item: MenuItem) => void;
+  isOutOfStock?: boolean;
 }) {
   const isMultiPrice = Boolean(item.prices && item.prices.length > 0);
 
@@ -296,7 +298,11 @@ function DishOrderRow({
 
         {/* Floating ADD Button / Stepper (Swiggy / Zomato style) */}
         <div className="absolute -bottom-2 z-10 flex flex-col items-center">
-          {isMultiPrice ? (
+          {isOutOfStock ? (
+            <span className="bg-stone-200 text-stone-600 border border-stone-300 font-black text-[10px] md:text-xs px-3 py-1.5 rounded-xl shadow-xs uppercase tracking-wider select-none">
+              Out of Stock
+            </span>
+          ) : isMultiPrice ? (
             /* Multi-portion item -> opens customisation modal */
             totalQty === 0 ? (
               <button
@@ -372,6 +378,25 @@ export default function OrderMenuClient({ onProceed }: { onProceed: () => void }
   const [cartOpen, setCartOpen] = useState(false);
   const [customiseItem, setCustomiseItem] = useState<MenuItem | null>(null);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
+  const [outOfStockNames, setOutOfStockNames] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    const fetchStock = async () => {
+      try {
+        const res = await fetch('/api/petpooja/stock', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const normalized = new Set<string>(
+            (data.outOfStockItemNames || []).map((n: string) => n.toLowerCase().replace(/[^a-z0-9]/g, ''))
+          );
+          setOutOfStockNames(normalized);
+        }
+      } catch {
+        // ignore
+      }
+    };
+    fetchStock();
+  }, []);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -379,7 +404,7 @@ export default function OrderMenuClient({ onProceed }: { onProceed: () => void }
 
   const handleLocationSelect = (loc: { area: string; lat: number; lng: number; mapsUrl: string; savedAddress?: SavedAddress }) => {
     const km = calculateDistanceKm(RESTAURANT_COORDS.lat, RESTAURANT_COORDS.lng, loc.lat, loc.lng);
-    let fee = km <= 3.5 ? 39 : 59;
+    const fee = 35;
     setDeliveryInfo({
       distance: km,
       fee,
@@ -586,6 +611,7 @@ export default function OrderMenuClient({ onProceed }: { onProceed: () => void }
                         onAdd={addItem}
                         onUpdateQty={updateQty}
                         onOpenCustomise={(it) => setCustomiseItem(it)}
+                        isOutOfStock={outOfStockNames.has(item.name.toLowerCase().replace(/[^a-z0-9]/g, ''))}
                       />
                     ))}
                   </div>
