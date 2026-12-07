@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
             price: ai.addonitem_price,
           })),
         })),
-        items: payload.items?.slice(0, 20).map((i) => ({
+        items: payload.items?.map((i) => ({
           id: i.itemid,
           name: i.itemname,
           price: i.price,
