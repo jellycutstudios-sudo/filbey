@@ -227,8 +227,8 @@
       ]
     },
     {
-      "itemid": "1307253818",
-      "itemname": "Mango Milkshake",
+      "itemid": "1307253817",
+      "itemname": "Strawberry Milkshake",
       "price": "169.00",
       "item_tax": "482962,482963",
       "variation": [],
@@ -237,14 +237,6 @@
     {
       "itemid": "1307253814",
       "itemname": "Vanilla Milkshake",
-      "price": "169.00",
-      "item_tax": "482962,482963",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "1307253816",
-      "itemname": "Chocolate Milkshake",
       "price": "169.00",
       "item_tax": "482962,482963",
       "variation": [],
@@ -267,8 +259,16 @@
       "addon": []
     },
     {
-      "itemid": "1307253817",
-      "itemname": "Strawberry Milkshake",
+      "itemid": "1307253816",
+      "itemname": "Chocolate Milkshake",
+      "price": "169.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": []
+    },
+    {
+      "itemid": "1307253818",
+      "itemname": "Mango Milkshake",
       "price": "169.00",
       "item_tax": "482962,482963",
       "variation": [],
@@ -283,16 +283,16 @@
       "addon": []
     },
     {
-      "itemid": "1307253836",
-      "itemname": "Watermelon Mojito",
+      "itemid": "1307253805",
+      "itemname": "French Fries (Medium)",
       "price": "159.00",
       "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "1307253805",
-      "itemname": "French Fries (Medium)",
+      "itemid": "1307253836",
+      "itemname": "Watermelon Mojito",
       "price": "159.00",
       "item_tax": "482962,482963",
       "variation": [],
@@ -419,18 +419,6 @@
       ]
     },
     {
-      "itemid": "1307253745",
-      "itemname": "Mix Combo",
-      "price": "479.00",
-      "item_tax": "482962,482963",
-      "variation": [],
-      "addon": [
-        {
-          "addon_group_id": "2266362"
-        }
-      ]
-    },
-    {
       "itemid": "1322089164",
       "itemname": "Spicy Double Crunch",
       "price": "399.00",
@@ -467,8 +455,8 @@
       ]
     },
     {
-      "itemid": "1321813641",
-      "itemname": "Spicy Chicken Loaded Fries",
+      "itemid": "1307253735",
+      "itemname": "Chicken Snack Meal: 2 Pc",
       "price": "349.00",
       "item_tax": "482962,482963",
       "variation": [],
@@ -479,9 +467,9 @@
       ]
     },
     {
-      "itemid": "1307253735",
-      "itemname": "Chicken Snack Meal: 2 Pc",
-      "price": "349.00",
+      "itemid": "1307253745",
+      "itemname": "Mix Combo",
+      "price": "339.00",
       "item_tax": "482962,482963",
       "variation": [],
       "addon": [
@@ -527,18 +515,6 @@
       ]
     },
     {
-      "itemid": "1307253761",
-      "itemname": "Cheese Crunch Chicken Burger",
-      "price": "279.00",
-      "item_tax": "482962,482963",
-      "variation": [],
-      "addon": [
-        {
-          "addon_group_id": "2266362"
-        }
-      ]
-    },
-    {
       "itemid": "1321814208",
       "itemname": "Spicy Chicken Crunch",
       "price": "279.00",
@@ -551,8 +527,32 @@
       ]
     },
     {
+      "itemid": "1307253739",
+      "itemname": "Crispy Wings Meal: 6 Pc",
+      "price": "279.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
+    },
+    {
       "itemid": "1307253798",
       "itemname": "Dynamite Chicken Wrap",
+      "price": "279.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
+    },
+    {
+      "itemid": "1307253761",
+      "itemname": "Cheese Crunch Chicken Burger",
       "price": "279.00",
       "item_tax": "482962,482963",
       "variation": [],
@@ -611,6 +611,18 @@
       ]
     },
     {
+      "itemid": "1321813641",
+      "itemname": "Spicy Chicken Loaded Fries",
+      "price": "239.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
+    },
+    {
       "itemid": "1307253782",
       "itemname": "Chicken Popcorn",
       "price": "229.00",
@@ -647,46 +659,16 @@
       ]
     },
     {
-      "itemid": "164678487",
-      "itemname": "Dynamite Chicken Wings",
-      "price": "0",
+      "itemid": "1309849842",
+      "itemname": "Kids Chicken Meal: 1 Pc",
+      "price": "149.00",
       "item_tax": "482962,482963",
-      "variation": [
+      "variation": [],
+      "addon": [
         {
-          "variationid": "2148400",
-          "id": "2148400",
-          "name": "6 Pc",
-          "price": "319.00"
-        },
-        {
-          "variationid": "2148402",
-          "id": "2148402",
-          "name": "10 Pc",
-          "price": "479.00"
+          "addon_group_id": "2266362"
         }
-      ],
-      "addon": []
-    },
-    {
-      "itemid": "164678485",
-      "itemname": "Original Crispy Chicken Wings",
-      "price": "0",
-      "item_tax": "482962,482963",
-      "variation": [
-        {
-          "variationid": "2148400",
-          "id": "2148400",
-          "name": "6 Pc",
-          "price": "269.00"
-        },
-        {
-          "variationid": "2148402",
-          "id": "2148402",
-          "name": "10 Pc",
-          "price": "419.00"
-        }
-      ],
-      "addon": []
+      ]
     },
     {
       "itemid": "1321993288",
@@ -737,34 +719,22 @@
       "addon": []
     },
     {
-      "itemid": "1321991178",
-      "itemname": "Peri Peri Fried Chicken",
+      "itemid": "164678487",
+      "itemname": "Dynamite Chicken Wings",
       "price": "0",
       "item_tax": "482962,482963",
       "variation": [
         {
-          "variationid": "2148394",
-          "id": "2148394",
-          "name": "2 Pc",
-          "price": "269.00"
-        },
-        {
-          "variationid": "2148396",
-          "id": "2148396",
-          "name": "4 Pc",
-          "price": "489.00"
-        },
-        {
           "variationid": "2148400",
           "id": "2148400",
           "name": "6 Pc",
-          "price": "699.00"
+          "price": "319.00"
         },
         {
-          "variationid": "2148398",
-          "id": "2148398",
-          "name": "8 Pc",
-          "price": "899.00"
+          "variationid": "2148402",
+          "id": "2148402",
+          "name": "10 Pc",
+          "price": "479.00"
         }
       ],
       "addon": []
@@ -806,31 +776,52 @@
           "variationid": "2148394",
           "id": "2148394",
           "name": "2 Pc",
-          "price": "249.00"
+          "price": "199.00"
         },
         {
           "variationid": "2148396",
           "id": "2148396",
           "name": "4 Pc",
-          "price": "469.00"
+          "price": "379.00"
         },
         {
           "variationid": "2148398",
           "id": "2148398",
           "name": "8 Pc",
-          "price": "899.00"
+          "price": "719.00"
         },
         {
           "variationid": "2148400",
           "id": "2148400",
           "name": "6 Pc",
-          "price": "689.00"
+          "price": "559.00"
         },
         {
           "variationid": "2479885",
           "id": "2479885",
           "name": "1 Pcs",
-          "price": "129.00"
+          "price": "99.00"
+        }
+      ],
+      "addon": []
+    },
+    {
+      "itemid": "164678485",
+      "itemname": "Original Crispy Chicken Wings",
+      "price": "0",
+      "item_tax": "482962,482963",
+      "variation": [
+        {
+          "variationid": "2148400",
+          "id": "2148400",
+          "name": "6 Pc",
+          "price": "269.00"
+        },
+        {
+          "variationid": "2148402",
+          "id": "2148402",
+          "name": "10 Pc",
+          "price": "419.00"
         }
       ],
       "addon": []
@@ -868,5 +859,5 @@
       "addon": []
     }
   ],
-  "receivedAt": "2026-12-09T10:48:34.456Z"
+  "receivedAt": "2026-12-09T11:15:07.407Z"
 }

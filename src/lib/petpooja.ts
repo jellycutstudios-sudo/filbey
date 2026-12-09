@@ -367,6 +367,8 @@ const WEBSITE_TO_PETPOOJA_ALIAS: Record<
   { itemId: string; variationId?: string; variationName?: string }
 > = {
   filbeyclassicmeal: { itemId: '1309427522' },
+  '6pcwingsmeal': { itemId: '1307253739' },
+  kidschickenmeal: { itemId: '1309849842' },
   snackmeal2pc: { itemId: '1307253735' },
   '2pcsnackmeal': { itemId: '1307253735' },
   filbeyclassicburger: { itemId: '1307253755' },
