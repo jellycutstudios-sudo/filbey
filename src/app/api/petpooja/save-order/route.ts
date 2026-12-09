@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const cfg = getPetpoojaConfig();
 
-    if (!cfg.appKey || !cfg.appSecret || !cfg.accessToken) {
+    if (!cfg.appKey || !cfg.appSecret || !cfg.accessToken || !cfg.restID || !cfg.baseUrl) {
       return NextResponse.json(
         { success: '0', message: 'Petpooja credentials are not configured in environment variables.' },
         { status: 500 }

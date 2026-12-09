@@ -1,2158 +1,872 @@
 {
-  "success": "1",
-  "receivedAt": "2026-12-01T07:44:23.052Z",
   "restaurants": [
     {
-      "restaurantid": "4922",
+      "restaurantid": "442059",
       "active": "1",
       "details": {
-        "restname": "Filbey [442059] DEMO",
-        "restowner": "3868",
-        "menusharingcode": "vgmk01irnu",
-        "currency_html": "&#8377;",
-        "country": "India",
-        "country_id": "97",
-        "invoice_ooa": 0,
-        "images": [],
-        "restaurantname": "Filbey [442059] DEMO",
-        "address": "Ahmedabad",
-        "contact": "123123",
-        "latitude": "1",
-        "longitude": "1",
-        "landmark": "",
-        "city": "Ahmedabad",
-        "city_id": "1321851",
-        "state": "Gujarat",
-        "state_id": "1612",
-        "minimumorderamount": "0",
-        "minimumdeliverytime": "30 Minutes",
-        "minimum_prep_time": "30",
-        "deliverycharge": "0",
-        "deliveryhoursfrom1": "",
-        "deliveryhoursto1": "",
-        "deliveryhoursfrom2": "",
-        "deliveryhoursto2": "",
-        "calculatetaxonpacking": 0,
-        "calculatetaxondelivery": 0,
-        "dc_taxes_id": "",
-        "pc_taxes_id": "",
-        "c_s_c": "0",
-        "packaging_applicable_on": "NONE",
-        "packaging_charge": "",
-        "packaging_charge_type": ""
+        "menusharingcode": "yop1z3wcga",
+        "restaurantname": "Filbey"
       }
     }
   ],
   "taxes": [
     {
-      "taxid": "3196",
+      "taxid": "482962",
       "taxname": "CGST",
       "tax": "2.5",
-      "taxtype": "1",
-      "tax_ordertype": "1,2,3",
-      "active": "1",
-      "tax_coreortotal": "2",
-      "tax_taxtype": "1",
-      "rank": "1",
-      "consider_in_core_amount": "0",
-      "description": ""
+      "active": "1"
     },
     {
-      "taxid": "3197",
+      "taxid": "482963",
       "taxname": "SGST",
       "tax": "2.5",
-      "taxtype": "1",
-      "tax_ordertype": "1,2,3",
-      "active": "1",
-      "tax_coreortotal": "2",
-      "tax_taxtype": "1",
-      "rank": "2",
-      "consider_in_core_amount": "0",
-      "description": ""
-    }
-  ],
-  "addongroups": [
-    {
-      "addongroupid": "13039",
-      "addongroup_rank": "1",
-      "active": "1",
-      "addongroupitems": [
-        {
-          "addonitemid": "72290",
-          "addonitem_name": "Coke",
-          "addonitem_price": "40",
-          "active": "1",
-          "attributes": "1",
-          "addonitem_rank": "1",
-          "sap_code": ""
-        },
-        {
-          "addonitemid": "72292",
-          "addonitem_name": "Thumbs Up",
-          "addonitem_price": "50",
-          "active": "1",
-          "attributes": "1",
-          "addonitem_rank": "2",
-          "sap_code": ""
-        },
-        {
-          "addonitemid": "72294",
-          "addonitem_name": "Mazza",
-          "addonitem_price": "60",
-          "active": "1",
-          "attributes": "1",
-          "addonitem_rank": "3",
-          "sap_code": ""
-        }
-      ],
-      "addongroup_name": "Customization"
+      "active": "1"
     }
   ],
   "discounts": [],
+  "addongroups": [
+    {
+      "addongroupid": "2266362",
+      "addongroup_name": "Make It Better",
+      "addongroupitems": [
+        {
+          "addonitemid": "73247577",
+          "addonitem_name": "Medium French Fries",
+          "addonitem_price": "159"
+        },
+        {
+          "addonitemid": "73247578",
+          "addonitem_name": "Peri Peri Fries",
+          "addonitem_price": "169"
+        },
+        {
+          "addonitemid": "73247579",
+          "addonitem_name": "Mango Milkshake",
+          "addonitem_price": "169"
+        },
+        {
+          "addonitemid": "73247580",
+          "addonitem_name": "Oreo Milkshake",
+          "addonitem_price": "179"
+        },
+        {
+          "addonitemid": "73247581",
+          "addonitem_name": "Lemon Mint Mojito",
+          "addonitem_price": "159"
+        }
+      ]
+    }
+  ],
   "items": [
     {
-      "itemid": "10651406",
-      "itemname": "Black Forest 1 KG",
-      "price": "750.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589447",
-      "itemname": "Chef Choice Family Platter",
-      "price": "695.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651405",
-      "itemname": "Golden Fantacy 1 KG",
-      "price": "680.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651387",
-      "itemname": "Pistachio Kunafa",
-      "price": "550.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651386",
-      "itemname": "Lotus Biscoff",
-      "price": "550.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589450",
-      "itemname": "Dal Eleven Course",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589449",
-      "itemname": "Soya Takatak (8 Pcs)",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589448",
-      "itemname": "Masroom Takatak (8 Pcs)",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589446",
-      "itemname": "Kebab - E - Guftagu (6 Pcs)",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589445",
-      "itemname": "Makhmali Dahi Kebab (6 Pcs)",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589444",
-      "itemname": "Chane Ki Shikhampuri (6 Pcs)",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589443",
-      "itemname": "Bhutte Aur Paneer Ki Jugalbandi (6 Pcs)",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589442",
-      "itemname": "Subz Lucknawi Kebab (6 Pcs)",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589455",
-      "itemname": "Paneer Makhani",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589456",
-      "itemname": "Paneer Lababdar",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589457",
-      "itemname": "Paneer Aur Mirchion Ka Mela",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589435",
-      "itemname": "Malai-Masaledar Paneer Tikka (6 Pcs)",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589434",
-      "itemname": "Masaledar Paneer Tikka (6 Pcs)",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589433",
-      "itemname": "Kesariya Malai Paneer Tikka (6 Pcs)",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589432",
-      "itemname": "Poshida Paneer Tikka (6 Pcs)",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589458",
-      "itemname": "Paneer Butter Masala",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589459",
-      "itemname": "Paneer Khatta Pyaza",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589460",
-      "itemname": "Kofta - E - Khaas",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651383",
-      "itemname": "Black Forest",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651384",
-      "itemname": "White Forest",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651385",
-      "itemname": "Red Velvet",
-      "price": "450.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589454",
-      "itemname": "Amritsari Choley",
-      "price": "425.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589453",
-      "itemname": "Dal Dhaba Style",
-      "price": "425.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589452",
-      "itemname": "Dal Tadka Masala",
-      "price": "425.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589461",
-      "itemname": "Mushroom Do Pyaza",
-      "price": "425.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589462",
-      "itemname": "Aloo Komplete",
-      "price": "425.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589463",
-      "itemname": "Soya Aur Mushroom Ki Handi",
-      "price": "425.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589451",
-      "itemname": "Dal Achari",
-      "price": "425.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589464",
-      "itemname": "Subz Yakhni Biryani (Awadhi)",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589467",
-      "itemname": "Subj Diwani Handi",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651378",
-      "itemname": "Rocher Ferrero",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651377",
-      "itemname": "American Bonanza",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651376",
-      "itemname": "Kesar Rajbhog",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651375",
-      "itemname": "Kesar Badam Pista",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651366",
-      "itemname": "Rocher Sundae",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651365",
-      "itemname": "Subkuch",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589498",
-      "itemname": "Biryani With Raita",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651381",
-      "itemname": "Dry Fruit Khazana",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651382",
-      "itemname": "Fresh Sitafal",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651380",
-      "itemname": "Lotus Biscoff",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651379",
-      "itemname": "Choco Rock Brownie",
-      "price": "400.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589441",
-      "itemname": "Aloo Til Naaz ( 6 Pcs)",
-      "price": "395.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589440",
-      "itemname": "Soya - E - Malai (6 Pcs)",
-      "price": "395.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589439",
-      "itemname": "Soya- E- Masala (6 Pcs)",
-      "price": "395.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589438",
-      "itemname": "Chatori Khumb (8 Pcs)",
-      "price": "395.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589437",
-      "itemname": "Khumb Ki Nazakat (6 Pcs)",
-      "price": "395.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589436",
-      "itemname": "Badami Malai Broccoli (6 Pcs)",
-      "price": "395.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651403",
-      "itemname": "Roasted Alomnd (Family Pack)",
-      "price": "380.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651370",
-      "itemname": "Mava Malai Barfi",
-      "price": "360.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651368",
-      "itemname": "Fresh Strawberry",
-      "price": "360.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651369",
-      "itemname": "Hafus Mango",
-      "price": "360.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651371",
-      "itemname": "Kaju Draksh",
-      "price": "360.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651372",
-      "itemname": "Kaju Anjeer Badam",
-      "price": "360.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651373",
-      "itemname": "Chocolate Chips Overload",
-      "price": "360.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651374",
-      "itemname": "Valentine",
-      "price": "360.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589466",
-      "itemname": "Aloo Aur Hari Chutney Ka Pulao",
-      "price": "350.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651324",
-      "itemname": "Special Rainbow Platter (350)",
-      "price": "350.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651364",
-      "itemname": "Hungama",
-      "price": "320.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589427",
-      "itemname": "Kathi Roomali",
-      "price": "300.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651363",
-      "itemname": "Lotus Biscoff Sundae",
-      "price": "280.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651362",
-      "itemname": "Dryfruit Gotala",
-      "price": "280.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651331",
-      "itemname": "Rainbow Dryfruit Cream",
-      "price": "280.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651323",
-      "itemname": "Signature Special Platter (270)",
-      "price": "270.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651399",
-      "itemname": "Hot Nutella Rocher Brownie",
-      "price": "260.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589425",
-      "itemname": "Vada Pao Slider",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589499",
-      "itemname": "Dal Aur Missi Roti Pyaz Ke Sath",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589429",
-      "itemname": "Corn Badmaash",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589500",
-      "itemname": "Amritsari Kulcha With Chole",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589501",
-      "itemname": "Paneer Khata Pyaza, Malabari Parantha Ke Sath",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589428",
-      "itemname": "Hamari Banaras Ki Chaat",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589426",
-      "itemname": "Pav Bhaji",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589465",
-      "itemname": "Steamed Rice",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589424",
-      "itemname": "Matra Kulcha",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651330",
-      "itemname": "Dryfruit Cream",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651367",
-      "itemname": "French Vanilla",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651361",
-      "itemname": "Choco Dance",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589497",
-      "itemname": "Rajma Chawal",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651360",
-      "itemname": "Tripple Sundae",
-      "price": "250.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651398",
-      "itemname": "51 Rainbow Sp. Double Decker Brownie",
-      "price": "230.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589422",
-      "itemname": "Pani Poori",
-      "price": "225.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589431",
-      "itemname": "Kosambari",
-      "price": "225.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589430",
-      "itemname": "Greek Salad",
-      "price": "225.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589423",
-      "itemname": "Dahi Bhalla Papri",
-      "price": "225.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651359",
-      "itemname": "Chocolate Chips Gotala",
-      "price": "220.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651282",
-      "itemname": "Pistachio Kunafa",
-      "price": "220.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651397",
-      "itemname": "Hot Kit Kat Brownie",
-      "price": "220.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651358",
-      "itemname": "Mava Masti Gotala",
-      "price": "220.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651343",
-      "itemname": "Rocher Ferrero",
-      "price": "220.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651396",
-      "itemname": "Ice Cream Cookie Sizzler",
-      "price": "210.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651328",
-      "itemname": "Fresh Mango Cream",
-      "price": "210.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651327",
-      "itemname": "Fresh Strawberry Cream",
-      "price": "210.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651329",
-      "itemname": "Fresh Sitafal Cream",
-      "price": "210.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651281",
-      "itemname": "Deathby Chocolate",
-      "price": "200.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651420",
-      "itemname": "JAMUN 4 SHOTS",
-      "price": "200.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651422",
-      "itemname": "GUAVA CHILLY 4 SHOTS",
-      "price": "200.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651424",
-      "itemname": "STRAWBERRY 4 SHOTS",
-      "price": "200.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651426",
-      "itemname": "KIWI 4 SHOTS",
-      "price": "200.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651326",
-      "itemname": "Sp. Cream Salad",
-      "price": "200.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589491",
-      "itemname": "Beet Root Halwa (200 Gms)",
-      "price": "200.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651404",
-      "itemname": "Kunafa Pistachio Earthshake",
-      "price": "200.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589468",
-      "itemname": "Birbal Ki Khichdi",
-      "price": "200.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651395",
-      "itemname": "Sizzling Hot Chocolate Brownie",
-      "price": "190.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589420",
-      "itemname": "Tamatar Dhaniye Ka Arq",
-      "price": "190.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589421",
-      "itemname": "Makai Aur Broccoli Ki Rassa",
-      "price": "190.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589419",
-      "itemname": "Aloo Imli Salli Ki Jugalbandi",
-      "price": "190.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651280",
-      "itemname": "Biscoff Fusion",
-      "price": "180.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651279",
-      "itemname": "Nutella Blast",
-      "price": "180.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651337",
-      "itemname": "Dryfruit Khazana",
-      "price": "180.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651342",
-      "itemname": "Choco Rock Brownie",
-      "price": "180.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651356",
-      "itemname": "Fresh Gotala",
-      "price": "180.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651357",
-      "itemname": "Jelly Malai Pineapple",
-      "price": "180.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651297",
-      "itemname": "Triple Choco Spread",
-      "price": "180.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651355",
-      "itemname": "Banana Strawberry",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651347",
-      "itemname": "Tender Coconut",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651346",
-      "itemname": "Mava Malai",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651345",
-      "itemname": "Lotus Biscoff",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651341",
-      "itemname": "Dairy Milk",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651340",
-      "itemname": "Kitkat Chunks",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651339",
-      "itemname": "Nutella Chocolate",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651433",
-      "itemname": "BISCOFF ROLL",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651336",
-      "itemname": "Kesar Pista",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651335",
-      "itemname": "Kaju Katli",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651278",
-      "itemname": "Kitkat Fun",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651295",
-      "itemname": "Nutella Blast",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651294",
-      "itemname": "Kitkat Fun",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651296",
-      "itemname": "Bisco Caramel",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651417",
-      "itemname": "Pan Masala Ice-Cream Rolls",
-      "price": "170.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589476",
-      "itemname": "Cheese Naan",
-      "price": "165.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651334",
-      "itemname": "American Dryfruit",
-      "price": "160.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651352",
-      "itemname": "Fresh Litchi",
-      "price": "160.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651351",
-      "itemname": "Fresh Jambu",
-      "price": "160.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651350",
-      "itemname": "Fresh Sitafal",
-      "price": "160.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651349",
-      "itemname": "Mango Malai",
-      "price": "160.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651348",
-      "itemname": "Fresh Strawberry",
-      "price": "160.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651353",
-      "itemname": "Fresh Kiwi",
-      "price": "160.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651354",
-      "itemname": "Guava Chilly",
-      "price": "160.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651338",
-      "itemname": "Chocolate Chips",
-      "price": "160.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651277",
-      "itemname": "Oreo Crumbs",
-      "price": "160.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651432",
-      "itemname": "KESAR PISTA",
-      "price": "160.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651429",
-      "itemname": "KAJU MANGO",
-      "price": "150.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651418",
-      "itemname": "Pan Masala",
-      "price": "150.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651293",
-      "itemname": "Blackforest",
-      "price": "150.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651431",
-      "itemname": "KAJU KATRI",
-      "price": "150.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651344",
-      "itemname": "Oreo Cookies",
-      "price": "150.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589490",
-      "itemname": "Aloo Aur Pudina Raita",
-      "price": "150.00",
-      "item_tax": "3196,3197",
+      "itemid": "1321814209",
+      "itemname": "Spicy Paneer Crunch",
+      "price": "279.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": [
         {
-          "addon_group_id": "13039"
+          "addon_group_id": "2266362"
         }
       ]
     },
     {
-      "itemid": "10651290",
-      "itemname": "Classic White Chocolate",
-      "price": "150.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651291",
-      "itemname": "Chocolate Chips",
-      "price": "150.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651292",
-      "itemname": "Oreo Cookie",
-      "price": "150.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651427",
-      "itemname": "FRESH SITAFAL",
-      "price": "150.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589489",
-      "itemname": "Mix Vegetable Raita",
-      "price": "150.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253773",
+      "itemname": "Chilli Cheese Fries",
+      "price": "279.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": [
         {
-          "addon_group_id": "13039"
+          "addon_group_id": "2266362"
         }
       ]
     },
     {
-      "itemid": "10651333",
-      "itemname": "Kaju Gulkand",
-      "price": "150.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253764",
+      "itemname": "Paneer Crunch Burger",
+      "price": "249.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
+    },
+    {
+      "itemid": "1307253826",
+      "itemname": "Lotus Biscoff Shake",
+      "price": "239.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10651332",
-      "itemname": "Kaju Anjeer",
-      "price": "150.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253800",
+      "itemname": "Paneer Wrap",
+      "price": "229.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
+    },
+    {
+      "itemid": "1322571214",
+      "itemname": "Paneer Crunch Sandwich",
+      "price": "219.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
+    },
+    {
+      "itemid": "1307253822",
+      "itemname": "Cold Milo",
+      "price": "209.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10651430",
-      "itemname": "KITKAT",
-      "price": "150.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253759",
+      "itemname": "Veg Burger",
+      "price": "199.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
+    },
+    {
+      "itemid": "1307253779",
+      "itemname": "Corn Cheese Nuggets ( 6 Pc )",
+      "price": "199.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
+    },
+    {
+      "itemid": "1313669568",
+      "itemname": "Veg Sandwich",
+      "price": "189.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
+    },
+    {
+      "itemid": "1307253847",
+      "itemname": "Brownie + Ice Cream",
+      "price": "189.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10651428",
-      "itemname": "MAVA MALAI",
-      "price": "150.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253819",
+      "itemname": "Tender Coconut Shake",
+      "price": "189.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10589486",
-      "itemname": "Paneer Onion Kulcha",
-      "price": "140.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253802",
+      "itemname": "Veg Wrap",
+      "price": "189.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
+    },
+    {
+      "itemid": "1307253820",
+      "itemname": "Oreo Shake",
+      "price": "179.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10589488",
-      "itemname": "Shakkar Da Kulcha",
-      "price": "140.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253806",
+      "itemname": "Peri Peri Fries (Medium)",
+      "price": "179.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10589487",
-      "itemname": "Aloo Pyaz Kulcha",
-      "price": "140.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253777",
+      "itemname": "Veg Nuggets ( 6 Pc )",
+      "price": "179.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
+    },
+    {
+      "itemid": "1307253818",
+      "itemname": "Mango Milkshake",
+      "price": "169.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10589485",
-      "itemname": "Truffle Oil And Mushroom Kulcha",
-      "price": "140.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253814",
+      "itemname": "Vanilla Milkshake",
+      "price": "169.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10589484",
-      "itemname": "Amritsari Kulcha",
-      "price": "140.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253816",
+      "itemname": "Chocolate Milkshake",
+      "price": "169.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10651408",
+      "itemid": "1321207059",
+      "itemname": "Sapota Milkshake",
+      "price": "169.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": []
+    },
+    {
+      "itemid": "1321206746",
+      "itemname": "Avocado Milkshake",
+      "price": "169.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": []
+    },
+    {
+      "itemid": "1307253817",
+      "itemname": "Strawberry Milkshake",
+      "price": "169.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": []
+    },
+    {
+      "itemid": "1307253824",
       "itemname": "Cold Coffee",
-      "price": "130.00",
-      "item_tax": "3196,3197",
+      "price": "169.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10589492",
-      "itemname": "Gulab Jamun (2 Pcs)",
-      "price": "125.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253836",
+      "itemname": "Watermelon Mojito",
+      "price": "159.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10651419",
-      "itemname": "JAMUN 2 SHOTS",
-      "price": "120.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253805",
+      "itemname": "French Fries (Medium)",
+      "price": "159.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10651394",
-      "itemname": "Biscoff Roll",
-      "price": "120.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253834",
+      "itemname": "Passion Fruit Mojito",
+      "price": "159.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10651421",
-      "itemname": "GUAVA CHILLY 2 SHOTS",
-      "price": "120.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253832",
+      "itemname": "Cool Blue Mojito",
+      "price": "159.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10589502",
-      "itemname": "Sabbakki Idly & Chutney & Saagu.",
-      "price": "120.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253830",
+      "itemname": "Green Apple Mojito",
+      "price": "159.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10651425",
-      "itemname": "KIWI 2 SHOTS",
-      "price": "120.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253828",
+      "itemname": "Lemon Mint Mojito",
+      "price": "159.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10651423",
-      "itemname": "STRAWBERRY 2 SHOTS",
-      "price": "120.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253846",
+      "itemname": "Chocolate Brownie",
+      "price": "149.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10589473",
-      "itemname": "Butter Naan",
-      "price": "115.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253840",
+      "itemname": "Peach Iced Tea",
+      "price": "149.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10589474",
-      "itemname": "Garlic Naan",
-      "price": "115.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253838",
+      "itemname": "Lemon Iced Tea",
+      "price": "149.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10589475",
-      "itemname": "Atta Naan",
-      "price": "115.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253851",
+      "itemname": "Fresh Lemonade Juice",
+      "price": "99.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10589477",
-      "itemname": "Laccha Parantha",
-      "price": "115.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253793",
+      "itemname": "Extra Bun",
+      "price": "29.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     },
     {
-      "itemid": "10589478",
-      "itemname": "Chilli Parantha",
-      "price": "115.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253747",
+      "itemname": "20 Pc Peri Peri Strips + 4 Dips",
+      "price": "1199.00",
+      "item_tax": "482962,482963",
       "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589483",
-      "itemname": "Namak-Mirch Prantha",
-      "price": "115.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589482",
-      "itemname": "Ajwaini Prantha",
-      "price": "115.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589481",
-      "itemname": "Pudina Prantha",
-      "price": "115.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589480",
-      "itemname": "Hari Mirch Prantha",
-      "price": "115.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589479",
-      "itemname": "Pudina Parantha",
-      "price": "115.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651407",
-      "itemname": "Roasted Almond Kulfi",
-      "price": "110.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651393",
-      "itemname": "Kesar Pista",
-      "price": "100.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651410",
-      "itemname": "Strawberry Cheeshcake (Scoop)",
-      "price": "100.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651409",
-      "itemname": "Coffy Toffy Waulnut (Scoop)",
-      "price": "100.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651401",
-      "itemname": "Missisippi Mud (Scoop)",
-      "price": "100.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651322",
-      "itemname": "Rocher Ferrero (Scoop)",
-      "price": "100.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651321",
-      "itemname": "Pista Rardi (Scoop)",
-      "price": "100.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651391",
-      "itemname": "Kitkat",
-      "price": "90.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651392",
-      "itemname": "Kaju Katri",
-      "price": "90.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651390",
-      "itemname": "Kaju Mango",
-      "price": "90.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651389",
-      "itemname": "Mava Malai Randeri Kulfi",
-      "price": "90.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651388",
-      "itemname": "Fresh Sitafal",
-      "price": "90.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651434",
-      "itemname": "FRUIT SALAD",
-      "price": "90.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651320",
-      "itemname": "Lotus Biscoff (Scoop)",
-      "price": "90.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651319",
-      "itemname": "Nutella (Scoop)",
-      "price": "90.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651318",
-      "itemname": "Fresh Blueberry (Scoop)",
-      "price": "90.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651317",
-      "itemname": "Fresh Jamun (Scoop)",
-      "price": "90.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651316",
-      "itemname": "Fresh Sitafal (Scoop)",
-      "price": "90.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651325",
-      "itemname": "Fruit Salad (250ML)",
-      "price": "90.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589469",
-      "itemname": "Roti",
-      "price": "85.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589470",
-      "itemname": "Dohra Missi",
-      "price": "85.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589471",
-      "itemname": "Khasta Roti",
-      "price": "85.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10589472",
-      "itemname": "Butter Roti",
-      "price": "85.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651311",
-      "itemname": "Black Current Malai (Scoop)",
-      "price": "80.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651315",
-      "itemname": "California Rosted Almond (Scoop)",
-      "price": "80.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651314",
-      "itemname": "Belgium Dark Choco (Scoop)",
-      "price": "80.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651313",
-      "itemname": "Kesar Pista (Scoop)",
-      "price": "80.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651312",
-      "itemname": "Kesar Rajbhog (Scoop)",
-      "price": "80.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651416",
-      "itemname": "Guava Chilli",
-      "price": "70.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651310",
-      "itemname": "Fresh Strawberry (Scoop)",
-      "price": "60.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651302",
-      "itemname": "Bubble Gum (Scoop)",
-      "price": "60.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651306",
-      "itemname": "Valentine (Scoop)",
-      "price": "60.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651305",
-      "itemname": "Kaju Anjeer (Scoop)",
-      "price": "60.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651303",
-      "itemname": "Cookie Cream (Oreo) (Scoop)",
-      "price": "60.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651307",
-      "itemname": "American Dryfruit (Scoop)",
-      "price": "60.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651308",
-      "itemname": "Fresh Mango (Scoop)",
-      "price": "60.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651304",
-      "itemname": "Kaju Draksh (Scoop)",
-      "price": "60.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651309",
-      "itemname": "Chocolate Marble (Scoop)",
-      "price": "60.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10651301",
-      "itemname": "Chocolate Overload (Scoop)",
-      "price": "50.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651300",
-      "itemname": "Butter Scotch Caramel (Scoop)",
-      "price": "50.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1307253749",
+      "itemname": "Filbey Party Bucket",
+      "price": "1099.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10651299",
-      "itemname": "Hafus Mango (Scoop)",
-      "price": "50.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
-    },
-    {
-      "itemid": "10651298",
-      "itemname": "French Vanilla (Scoop)",
-      "price": "50.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1307253737",
+      "itemname": "8 Pc Chicken Combo",
+      "price": "999.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10651415",
-      "itemname": "Add On 50",
-      "price": "50.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1307253741",
+      "itemname": "4 Pc Chicken Combo",
+      "price": "549.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10651285",
-      "itemname": "Chikoo",
-      "price": "40.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1307253745",
+      "itemname": "Mix Combo",
+      "price": "479.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10589504",
-      "itemname": "Avalakki Pongal",
-      "price": "40.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1322089164",
+      "itemname": "Spicy Double Crunch",
+      "price": "399.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10589506",
-      "itemname": "Gorikayi Kadalekalu Palya",
-      "price": "40.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1307253763",
+      "itemname": "Double Crunch Chicken Burger",
+      "price": "369.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10589507",
-      "itemname": "Veg Biryani",
-      "price": "40.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1309427522",
+      "itemname": "Filbey Classic Chicken Burger Meal",
+      "price": "364.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10651283",
-      "itemname": "Sitafal Kulfi",
-      "price": "40.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1321813641",
+      "itemname": "Spicy Chicken Loaded Fries",
+      "price": "349.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10651284",
-      "itemname": "Mava Malai",
-      "price": "40.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1307253735",
+      "itemname": "Chicken Snack Meal: 2 Pc",
+      "price": "349.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10651414",
-      "itemname": "Add On 40",
-      "price": "40.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1307253775",
+      "itemname": "Chicken Loaded Fries",
+      "price": "329.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10651286",
-      "itemname": "Kaju Anjeer",
-      "price": "40.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1307253757",
+      "itemname": "Dynamite Chicken Burger",
+      "price": "299.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10651287",
-      "itemname": "Black Beauty",
-      "price": "40.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1321814210",
+      "itemname": "Crunchy Chicken Roll",
+      "price": "299.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10651289",
-      "itemname": "Rose Kaju",
-      "price": "40.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1307253761",
+      "itemname": "Cheese Crunch Chicken Burger",
+      "price": "279.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
-    {
-      "itemid": "10651288",
-      "itemname": "Litchi",
-      "price": "40.00",
-      "item_tax": "3196,3197",
-      "variation": [],
-      "addon": []
+    {
+      "itemid": "1321814208",
+      "itemname": "Spicy Chicken Crunch",
+      "price": "279.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
     {
-      "itemid": "10651413",
-      "itemname": "Add On 30",
-      "price": "30.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253798",
+      "itemname": "Dynamite Chicken Wrap",
+      "price": "279.00",
+      "item_tax": "482962,482963",
       "variation": [],
-      "addon": []
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
     {
-      "itemid": "10589508",
-      "itemname": "Ladiesfinger Sambar",
-      "price": "30.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253785",
+      "itemname": "Dynamite Popcorn",
+      "price": "259.00",
+      "item_tax": "482962,482963",
       "variation": [],
-      "addon": []
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
     {
-      "itemid": "10589505",
-      "itemname": "Chapathi",
-      "price": "25.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253796",
+      "itemname": "Crispy Chicken Wrap",
+      "price": "249.00",
+      "item_tax": "482962,482963",
       "variation": [],
-      "addon": []
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
     {
-      "itemid": "10651412",
-      "itemname": "Add On 20",
-      "price": "20.00",
-      "item_tax": "3196,3197",
+      "itemid": "1321993848",
+      "itemname": "Peri Peri Pocorn",
+      "price": "249.00",
+      "item_tax": "482962,482963",
       "variation": [],
-      "addon": []
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
     {
-      "itemid": "10589509",
-      "itemname": "Ambode",
-      "price": "20.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253755",
+      "itemname": "Filbey Classic Chicken Burger",
+      "price": "249.00",
+      "item_tax": "482962,482963",
       "variation": [],
-      "addon": []
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
     {
-      "itemid": "10651400",
-      "itemname": "Suger Con",
-      "price": "15.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253782",
+      "itemname": "Chicken Popcorn",
+      "price": "229.00",
+      "item_tax": "482962,482963",
       "variation": [],
-      "addon": []
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
     {
-      "itemid": "10589503",
-      "itemname": "Uddina Vade",
-      "price": "15.00",
-      "item_tax": "3196,3197",
+      "itemid": "1311809701",
+      "itemname": "Crispy Chicken Sub Sandwich",
+      "price": "219.00",
+      "item_tax": "482962,482963",
       "variation": [],
-      "addon": []
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
     {
-      "itemid": "10651411",
-      "itemname": "Add On 10",
-      "price": "10.00",
-      "item_tax": "3196,3197",
+      "itemid": "1307253780",
+      "itemname": "Chicken Nuggets ( 6 Pc )",
+      "price": "199.00",
+      "item_tax": "482962,482963",
       "variation": [],
-      "addon": []
+      "addon": [
+        {
+          "addon_group_id": "2266362"
+        }
+      ]
     },
     {
-      "itemid": "10589495",
-      "itemname": "Raita Biryani",
+      "itemid": "164678487",
+      "itemname": "Dynamite Chicken Wings",
       "price": "0",
-      "item_tax": "3196,3197",
+      "item_tax": "482962,482963",
       "variation": [
         {
-          "variationid": "12489",
-          "name": "Half",
-          "price": "150.00"
+          "variationid": "2148400",
+          "id": "2148400",
+          "name": "6 Pc",
+          "price": "319.00"
         },
         {
-          "variationid": "12490",
-          "name": "Full",
-          "price": "300.00"
+          "variationid": "2148402",
+          "id": "2148402",
+          "name": "10 Pc",
+          "price": "479.00"
         }
       ],
       "addon": []
     },
     {
-      "itemid": "10589494",
-      "itemname": "Chole Chawal",
+      "itemid": "164678485",
+      "itemname": "Original Crispy Chicken Wings",
       "price": "0",
-      "item_tax": "3196,3197",
+      "item_tax": "482962,482963",
       "variation": [
         {
-          "variationid": "12489",
-          "name": "Half",
-          "price": "100.00"
+          "variationid": "2148400",
+          "id": "2148400",
+          "name": "6 Pc",
+          "price": "269.00"
         },
         {
-          "variationid": "12490",
-          "name": "Full",
-          "price": "200.00"
+          "variationid": "2148402",
+          "id": "2148402",
+          "name": "10 Pc",
+          "price": "419.00"
         }
       ],
       "addon": []
     },
     {
-      "itemid": "10589493",
-      "itemname": "Dal Aur Malabari Parantha",
+      "itemid": "1321993288",
+      "itemname": "Peri Peri Strips",
       "price": "0",
-      "item_tax": "3196,3197",
+      "item_tax": "482962,482963",
       "variation": [
         {
-          "variationid": "12489",
-          "name": "Half",
-          "price": "100.00"
+          "variationid": "2148403",
+          "id": "2148403",
+          "name": "3 Pc",
+          "price": "219.00"
         },
         {
-          "variationid": "12490",
-          "name": "Full",
-          "price": "200.00"
+          "variationid": "2148404",
+          "id": "2148404",
+          "name": "5 Pc",
+          "price": "359.00"
+        },
+        {
+          "variationid": "2148405",
+          "id": "2148405",
+          "name": "9 Pc",
+          "price": "559.00"
         }
       ],
       "addon": []
     },
     {
-      "itemid": "10589496",
-      "itemname": "Paneer Makhani Aur Aloo Pyaz Ka Paratha",
+      "itemid": "1321992579",
+      "itemname": "Peri Peri Crispy Wings",
       "price": "0",
-      "item_tax": "3196,3197",
+      "item_tax": "482962,482963",
       "variation": [
         {
-          "variationid": "12489",
-          "name": "Half",
-          "price": "250.00"
+          "variationid": "2148400",
+          "id": "2148400",
+          "name": "6 Pc",
+          "price": "289.00"
         },
         {
-          "variationid": "12490",
-          "name": "Full",
-          "price": "500.00"
+          "variationid": "2148402",
+          "id": "2148402",
+          "name": "10 Pc",
+          "price": "439.00"
         }
       ],
       "addon": []
     },
     {
-      "itemid": "10651402",
-      "itemname": "Bubblegum (Family Pack)",
-      "price": "360.00",
-      "item_tax": "3196,3197",
+      "itemid": "1321991178",
+      "itemname": "Peri Peri Fried Chicken",
+      "price": "0",
+      "item_tax": "482962,482963",
+      "variation": [
+        {
+          "variationid": "2148394",
+          "id": "2148394",
+          "name": "2 Pc",
+          "price": "269.00"
+        },
+        {
+          "variationid": "2148396",
+          "id": "2148396",
+          "name": "4 Pc",
+          "price": "489.00"
+        },
+        {
+          "variationid": "2148400",
+          "id": "2148400",
+          "name": "6 Pc",
+          "price": "699.00"
+        },
+        {
+          "variationid": "2148398",
+          "id": "2148398",
+          "name": "8 Pc",
+          "price": "899.00"
+        }
+      ],
+      "addon": []
+    },
+    {
+      "itemid": "164678490",
+      "itemname": "Boneless Chicken Strips",
+      "price": "0",
+      "item_tax": "482962,482963",
+      "variation": [
+        {
+          "variationid": "2148403",
+          "id": "2148403",
+          "name": "3 Pc",
+          "price": "199.00"
+        },
+        {
+          "variationid": "2148404",
+          "id": "2148404",
+          "name": "5 Pc",
+          "price": "339.00"
+        },
+        {
+          "variationid": "2148405",
+          "id": "2148405",
+          "name": "9 Pc",
+          "price": "539.00"
+        }
+      ],
+      "addon": []
+    },
+    {
+      "itemid": "1309016738",
+      "itemname": "Original Crispy Fried Chicken",
+      "price": "0",
+      "item_tax": "482962,482963",
+      "variation": [
+        {
+          "variationid": "2148394",
+          "id": "2148394",
+          "name": "2 Pc",
+          "price": "249.00"
+        },
+        {
+          "variationid": "2148396",
+          "id": "2148396",
+          "name": "4 Pc",
+          "price": "469.00"
+        },
+        {
+          "variationid": "2148398",
+          "id": "2148398",
+          "name": "8 Pc",
+          "price": "899.00"
+        },
+        {
+          "variationid": "2148400",
+          "id": "2148400",
+          "name": "6 Pc",
+          "price": "689.00"
+        },
+        {
+          "variationid": "2479885",
+          "id": "2479885",
+          "name": "1 Pcs",
+          "price": "129.00"
+        }
+      ],
+      "addon": []
+    },
+    {
+      "itemid": "1312880506",
+      "itemname": "Dynamite Dip",
+      "price": "45.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": []
+    },
+    {
+      "itemid": "1312880505",
+      "itemname": "Cheese Dip",
+      "price": "40.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": []
+    },
+    {
+      "itemid": "1307253789",
+      "itemname": "Spicy Mayo (Dips)",
+      "price": "40.00",
+      "item_tax": "482962,482963",
+      "variation": [],
+      "addon": []
+    },
+    {
+      "itemid": "1307253787",
+      "itemname": "Garlic Mayo (Dips)",
+      "price": "35.00",
+      "item_tax": "482962,482963",
       "variation": [],
       "addon": []
     }
-  ]
+  ],
+  "receivedAt": "2026-12-09T10:48:34.456Z"
 }

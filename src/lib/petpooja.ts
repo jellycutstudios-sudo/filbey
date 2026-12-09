@@ -241,6 +241,44 @@ function normalizeName(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
+/**
+ * Maps website menu names (normalized) to Petpooja production item/variation IDs
+ * where the website display name differs from the Petpooja POS item name.
+ */
+const WEBSITE_TO_PETPOOJA_ALIAS: Record<
+  string,
+  { itemId: string; variationId?: string; variationName?: string }
+> = {
+  filbeyclassicmeal: { itemId: '1309427522' },
+  snackmeal2pc: { itemId: '1307253735' },
+  '2pcsnackmeal': { itemId: '1307253735' },
+  filbeyclassicburger: { itemId: '1307253755' },
+  doublecrunchburger: { itemId: '1307253763' },
+  cheesecrunchburger: { itemId: '1307253761' },
+  dynamiteburger: { itemId: '1307253757' },
+  vegclassicburger: { itemId: '1307253759' },
+  signaturechicken: { itemId: '1309016738' },
+  extrapiece1pcchicken: { itemId: '1309016738', variationId: '2479885', variationName: '1 Pcs' },
+  '4pcchickenmeal': { itemId: '1307253741' },
+  '8pcchickenmeal': { itemId: '1307253737' },
+  mixcombostripswings: { itemId: '1307253745' },
+  bonelessstrips: { itemId: '164678490' },
+  crispywings: { itemId: '164678485' },
+  dynamitewings: { itemId: '164678487' },
+  garlicdip: { itemId: '1307253787' },
+  spicydip: { itemId: '1307253789' },
+  periperipopcorn: { itemId: '1321993848' },
+  frenchfriesm: { itemId: '1307253805' },
+  periperifries: { itemId: '1307253806' },
+  freshlemonade: { itemId: '1307253851' },
+  coldmiloshake: { itemId: '1307253822' },
+  coldcoffeeshake: { itemId: '1307253824' },
+  mangoshake: { itemId: '1307253818' },
+  chocolateshake: { itemId: '1307253816' },
+  strawberryshake: { itemId: '1307253817' },
+  vanillashake: { itemId: '1307253814' },
+};
+
 export interface IncomingCartItem {
   id?: string;
   name: string;
@@ -289,10 +327,10 @@ export function getPetpoojaConfig() {
     appKey: process.env.PETPOOJA_APP_KEY || '',
     appSecret: process.env.PETPOOJA_APP_SECRET || '',
     accessToken: process.env.PETPOOJA_ACCESS_TOKEN || '',
-    restID: process.env.PETPOOJA_REST_ID || 'vgmk01irnu',
+    restID: process.env.PETPOOJA_REST_ID || '',
     baseUrl:
       process.env.PETPOOJA_BASE_URL ||
-      'https://qle1yy2ydc.execute-api.ap-southeast-1.amazonaws.com/V1',
+      'https://pponlineordercb.petpooja.com',
     callbackUrl:
       process.env.PETPOOJA_CALLBACK_URL ||
       'https://www.filbey.in/api/petpooja/order-status',
@@ -334,8 +372,8 @@ export function buildPetpoojaSaveOrderPayload(input: IncomingOrderRequest) {
 
   const cgstRate = cgstTaxObj ? parseFloat(cgstTaxObj.tax) || 2.5 : 2.5;
   const sgstRate = sgstTaxObj ? parseFloat(sgstTaxObj.tax) || 2.5 : 2.5;
-  const cgstId = cgstTaxObj?.taxid || '11213';
-  const sgstId = sgstTaxObj?.taxid || '20375';
+  const cgstId = cgstTaxObj?.taxid || '';
+  const sgstId = sgstTaxObj?.taxid || '';
 
   const discountTotal = Number(input.discount || 0);
   const deliveryCharges = Number(input.deliveryFee || 0);
@@ -357,21 +395,29 @@ export function buildPetpoojaSaveOrderPayload(input: IncomingOrderRequest) {
   let totalSgst = 0;
 
   const orderItems = input.items.map((item) => {
+    const alias = WEBSITE_TO_PETPOOJA_ALIAS[normalizeName(item.name)];
+    const targetItemId = item.petpoojaItemId || alias?.itemId;
+
     const matchedMenuItem = syncedMenu?.items?.find(
       (m) =>
-        (item.petpoojaItemId && m.itemid === item.petpoojaItemId) ||
+        (targetItemId && m.itemid === targetItemId) ||
         normalizeName(m.itemname) === normalizeName(item.name)
     );
 
-    const itemId = item.petpoojaItemId || matchedMenuItem?.itemid || item.id || item.name;
+    const itemId = targetItemId || matchedMenuItem?.itemid || item.id || item.name;
 
     // Match variation if priceLabel or variationName is provided
-    let variationId = item.variationId || '';
-    let variationName = item.variationName || item.priceLabel || '';
+    let variationId = item.variationId || alias?.variationId || '';
+    let variationName = item.variationName || alias?.variationName || item.priceLabel || '';
     if (!variationId && variationName && matchedMenuItem?.variation?.length) {
-      const matchedVar = matchedMenuItem.variation.find(
-        (v) => normalizeName(v.name) === normalizeName(variationName)
-      );
+      const strippedVar = variationName.replace(/\([^)]*\)/g, '');
+      const matchedVar =
+        matchedMenuItem.variation.find(
+          (v) => normalizeName(v.name) === normalizeName(variationName)
+        ) ||
+        matchedMenuItem.variation.find(
+          (v) => normalizeName(v.name) === normalizeName(strippedVar)
+        );
       if (matchedVar) {
         variationId = matchedVar.variationid || matchedVar.id || '';
         variationName = matchedVar.name;
