@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { MENU_DATA, type Category, type MenuItem } from '@/data/menuData';
 
 export interface PetpoojaTax {
   taxid: string;
@@ -42,6 +43,10 @@ export interface PetpoojaMenuItem {
   itemname: string;
   price: string;
   active?: string;
+  itemdescription?: string;
+  item_image_url?: string;
+  item_attributeid?: string; // '1' = Veg, '2' = Non-Veg, '24' = Egg
+  item_categoryid?: string;
   item_tax?: string; // comma-separated tax IDs, e.g. "11213,20375"
   itemallowvariation?: string;
   variation?: PetpoojaVariation[];
@@ -92,6 +97,53 @@ const TMP_CALLBACKS_PATH = '/tmp/petpooja-callbacks.json';
 let inMemoryMenu: PetpoojaMenuPayload | null = null;
 let inMemoryStoreStatus: { store_status: string; turn_on_time?: string; reason?: string } | null = null;
 let inMemoryOutOfStockIds: Set<string> | null = null;
+
+const KV_KEYS = {
+  menu: 'petpooja:menu',
+  storeStatus: 'petpooja:store_status',
+  outOfStock: 'petpooja:out_of_stock',
+} as const;
+
+function getKvConfig(): { url: string; token: string } | null {
+  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '';
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
+  if (!url || !token) return null;
+  return { url: url.replace(/\/$/, ''), token };
+}
+
+async function kvGet<T>(key: string): Promise<T | null> {
+  const kv = getKvConfig();
+  if (!kv) return null;
+  try {
+    const res = await fetch(`${kv.url}/get/${encodeURIComponent(key)}`, {
+      headers: { Authorization: `Bearer ${kv.token}` },
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { result?: string | null };
+    if (!data?.result) return null;
+    return JSON.parse(data.result) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function kvSet(key: string, value: unknown): Promise<void> {
+  const kv = getKvConfig();
+  if (!kv) return;
+  try {
+    await fetch(`${kv.url}/set/${encodeURIComponent(key)}`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${kv.token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(JSON.stringify(value)),
+    });
+  } catch {
+    // ignore KV write errors so local/tmp fallback still works
+  }
+}
 
 export function saveSyncedMenu(menu: PetpoojaMenuPayload): void {
   const withTimestamp: PetpoojaMenuPayload = {
@@ -211,6 +263,71 @@ export function setStoreStatusState(state: { store_status: string; turn_on_time?
   } catch {
     // ignore
   }
+}
+
+export async function saveSyncedMenuAsync(menu: PetpoojaMenuPayload): Promise<void> {
+  saveSyncedMenu(menu);
+  await kvSet(KV_KEYS.menu, { ...menu, receivedAt: new Date().toISOString() });
+}
+
+export async function getSyncedMenuAsync(): Promise<PetpoojaMenuPayload | null> {
+  const kvMenu = await kvGet<PetpoojaMenuPayload>(KV_KEYS.menu);
+  if (kvMenu?.items?.length) {
+    inMemoryMenu = kvMenu;
+    return kvMenu;
+  }
+  return getSyncedMenu();
+}
+
+export async function saveStockUpdateAsync(update: Record<string, unknown>): Promise<void> {
+  saveStockUpdate(update);
+  await kvSet(KV_KEYS.outOfStock, Array.from(getOutOfStockItemIdSet()));
+}
+
+export async function getOutOfStockItemsAsync(): Promise<{
+  outOfStockItemIds: string[];
+  outOfStockItemNames: string[];
+}> {
+  const kvIds = await kvGet<string[]>(KV_KEYS.outOfStock);
+  const ids = Array.isArray(kvIds) ? kvIds.map(String) : Array.from(getOutOfStockItemIdSet());
+  if (Array.isArray(kvIds)) {
+    inMemoryOutOfStockIds = new Set(ids);
+  }
+  const syncedMenu = await getSyncedMenuAsync();
+  const names: string[] = [];
+  if (ids.length > 0 && syncedMenu?.items?.length) {
+    const idSet = new Set(ids);
+    for (const item of syncedMenu.items) {
+      if (idSet.has(String(item.itemid)) && item.itemname) {
+        names.push(item.itemname);
+      }
+    }
+  }
+  return { outOfStockItemIds: ids, outOfStockItemNames: names };
+}
+
+export async function getStoreStatusStateAsync(): Promise<{
+  store_status: string;
+  turn_on_time?: string;
+  reason?: string;
+}> {
+  const kvStatus = await kvGet<{ store_status: string; turn_on_time?: string; reason?: string }>(
+    KV_KEYS.storeStatus
+  );
+  if (kvStatus?.store_status !== undefined) {
+    inMemoryStoreStatus = kvStatus;
+    return kvStatus;
+  }
+  return getStoreStatusState();
+}
+
+export async function setStoreStatusStateAsync(state: {
+  store_status: string;
+  turn_on_time?: string;
+  reason?: string;
+}): Promise<void> {
+  setStoreStatusState(state);
+  await kvSet(KV_KEYS.storeStatus, state);
 }
 
 export function saveOrderCallback(payload: Record<string, unknown>): void {
@@ -357,9 +474,12 @@ function formatISTDateTime(date: Date): { dateStr: string; timeStr: string; full
   return { dateStr, timeStr, fullStr: `${dateStr} ${timeStr}` };
 }
 
-export function buildPetpoojaSaveOrderPayload(input: IncomingOrderRequest) {
+export function buildPetpoojaSaveOrderPayload(
+  input: IncomingOrderRequest,
+  syncedMenuOverride?: PetpoojaMenuPayload | null
+) {
   const cfg = getPetpoojaConfig();
-  const syncedMenu = getSyncedMenu();
+  const syncedMenu = syncedMenuOverride ?? getSyncedMenu();
   const now = formatISTDateTime(new Date());
 
   const clientOrderID =
@@ -616,4 +736,107 @@ export function buildPetpoojaSaveOrderPayload(input: IncomingOrderRequest) {
       device_type: 'Web',
     },
   };
+}
+
+const FALLBACK_MENU_IMAGE = '/images/menu/filbey-classic-meal.jpg';
+
+/**
+ * Merges curated `MENU_DATA` (photos, badges, descriptions) with any new active items
+ * pushed from Petpooja POS that are not yet represented in `MENU_DATA`.
+ */
+export function buildHybridWebsiteMenu(syncedMenu: PetpoojaMenuPayload | null): Category[] {
+  const baseCategories: Category[] = MENU_DATA.map((cat) => ({
+    ...cat,
+    items: cat.items.map((item) => ({ ...item })),
+  }));
+
+  if (!syncedMenu?.items?.length) {
+    return baseCategories;
+  }
+
+  // Track Petpooja item IDs and normalized names already represented in MENU_DATA
+  const representedIds = new Set<string>();
+  const representedNames = new Set<string>();
+  for (const cat of baseCategories) {
+    for (const item of cat.items) {
+      const norm = normalizeName(item.name);
+      representedNames.add(norm);
+      const alias = WEBSITE_TO_PETPOOJA_ALIAS[norm];
+      if (alias?.itemId) {
+        representedIds.add(String(alias.itemId));
+      }
+    }
+  }
+
+  const ppCategoryMap = new Map<string, string>();
+  for (const c of syncedMenu.categories || []) {
+    if (c.categoryid && c.categoryname) {
+      ppCategoryMap.set(String(c.categoryid), c.categoryname);
+    }
+  }
+
+  const extraByCategory = new Map<string, MenuItem[]>();
+
+  for (const ppItem of syncedMenu.items) {
+    if (ppItem.active === '0') continue;
+    const itemId = String(ppItem.itemid || '');
+    const normPpName = normalizeName(ppItem.itemname || '');
+    if (!itemId || !ppItem.itemname) continue;
+    if (representedIds.has(itemId) || representedNames.has(normPpName)) continue;
+
+    const activeVariations = (ppItem.variation || [])
+      .filter((v) => v.active !== '0' && parseFloat(v.price) > 0)
+      .map((v) => ({
+        label: v.name,
+        price: Math.round(parseFloat(v.price)),
+      }));
+
+    const basePrice = Math.round(parseFloat(ppItem.price || '0'));
+    if (activeVariations.length === 0 && (!Number.isFinite(basePrice) || basePrice <= 0)) {
+      continue;
+    }
+
+    const newMenuItem: MenuItem = {
+      name: ppItem.itemname,
+      desc: ppItem.itemdescription || '',
+      ...(activeVariations.length > 0 ? { prices: activeVariations } : { price: basePrice }),
+      image: ppItem.item_image_url || FALLBACK_MENU_IMAGE,
+      isVeg: ppItem.item_attributeid === '1',
+      availableForDelivery: true,
+    };
+
+    const ppCatName = ppItem.item_categoryid
+      ? ppCategoryMap.get(String(ppItem.item_categoryid)) || ''
+      : '';
+
+    // Try matching an existing curated category by normalized title
+    const existingCat = ppCatName
+      ? baseCategories.find((c) => normalizeName(c.title) === normalizeName(ppCatName))
+      : undefined;
+
+    if (existingCat) {
+      existingCat.items.push(newMenuItem);
+    } else {
+      const targetTitle = ppCatName || 'More from Kitchen';
+      const bucket = extraByCategory.get(targetTitle) || [];
+      bucket.push(newMenuItem);
+      extraByCategory.set(targetTitle, bucket);
+    }
+  }
+
+  for (const [title, items] of extraByCategory.entries()) {
+    baseCategories.push({
+      id: `petpooja-${normalizeName(title) || 'more'}`,
+      title,
+      icon: 'restaurant',
+      items,
+    });
+  }
+
+  return baseCategories;
+}
+
+export async function getHybridWebsiteMenuAsync(): Promise<Category[]> {
+  const syncedMenu = await getSyncedMenuAsync();
+  return buildHybridWebsiteMenu(syncedMenu);
 }

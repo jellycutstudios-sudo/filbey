@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo, useRef, useEffect } from 'react';
-import { MENU_DATA, MenuItem } from '@/data/menuData';
+import { MENU_DATA, type Category, MenuItem } from '@/data/menuData';
 import { useCart } from '@/context/CartContext';
 import CartDrawer from './CartDrawer';
 import LocationSelectModal from './LocationSelectModal';
@@ -379,6 +379,7 @@ export default function OrderMenuClient({ onProceed }: { onProceed: () => void }
   const [customiseItem, setCustomiseItem] = useState<MenuItem | null>(null);
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
   const [outOfStockNames, setOutOfStockNames] = useState<Set<string>>(new Set());
+  const [menuCategories, setMenuCategories] = useState<Category[]>(MENU_DATA);
 
   useEffect(() => {
     const fetchStock = async () => {
@@ -395,7 +396,21 @@ export default function OrderMenuClient({ onProceed }: { onProceed: () => void }
         // ignore
       }
     };
+    const fetchCatalog = async () => {
+      try {
+        const res = await fetch('/api/petpooja/menu?format=website', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.categories) && data.categories.length > 0) {
+            setMenuCategories(data.categories);
+          }
+        }
+      } catch {
+        // ignore
+      }
+    };
     fetchStock();
+    fetchCatalog();
   }, []);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -442,7 +457,7 @@ export default function OrderMenuClient({ onProceed }: { onProceed: () => void }
   };
 
   const filteredMenu = useMemo(() => {
-    return MENU_DATA.map(cat => ({
+    return menuCategories.map(cat => ({
       ...cat,
       items: cat.items.filter(item => {
         if (item.availableForDelivery === false) return false;
@@ -457,7 +472,7 @@ export default function OrderMenuClient({ onProceed }: { onProceed: () => void }
         return true;
       }),
     })).filter(cat => cat.items.length > 0);
-  }, [searchTerm, activeFilter]);
+  }, [menuCategories, searchTerm, activeFilter]);
 
   const meetsMinOrder = subtotal >= MIN_ORDER;
 

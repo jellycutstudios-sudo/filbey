@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getStoreStatusState, setStoreStatusState } from '@/lib/petpooja';
+import { getStoreStatusStateAsync, setStoreStatusStateAsync } from '@/lib/petpooja';
 
 /**
  * Petpooja Get Store Status & Update Store Status Webhook
@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
     // Update Store Status when store_status is provided
     if (body.store_status !== undefined && body.store_status !== null && body.store_status !== '') {
       const nextStatus = String(body.store_status);
-      setStoreStatusState({
+      await setStoreStatusStateAsync({
         store_status: nextStatus,
         turn_on_time: body.turn_on_time || '',
         reason: body.reason || '',
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Otherwise Get Store Status
-    const current = getStoreStatusState();
+    const current = await getStoreStatusStateAsync();
     return NextResponse.json({
       http_code: 200,
       status: 'success',
@@ -51,5 +51,5 @@ export async function POST(req: NextRequest) {
 }
 
 export async function GET() {
-  return NextResponse.json(getStoreStatusState());
+  return NextResponse.json(await getStoreStatusStateAsync());
 }

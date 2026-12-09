@@ -3,6 +3,7 @@ import { fetch as undiciFetch, ProxyAgent } from 'undici';
 import {
   buildPetpoojaSaveOrderPayload,
   getPetpoojaConfig,
+  getSyncedMenuAsync,
   IncomingOrderRequest,
 } from '@/lib/petpooja';
 
@@ -34,6 +35,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const syncedMenu = await getSyncedMenuAsync();
     const payload = body?.orderinfo?.OrderInfo
       ? {
           ...body,
@@ -41,7 +43,7 @@ export async function POST(req: NextRequest) {
           app_secret: body.app_secret || cfg.appSecret,
           access_token: body.access_token || cfg.accessToken,
         }
-      : buildPetpoojaSaveOrderPayload(body as IncomingOrderRequest);
+      : buildPetpoojaSaveOrderPayload(body as IncomingOrderRequest, syncedMenu);
 
     const saveOrderUrl = `${cfg.baseUrl.replace(/\/$/, '')}/save_order`;
     const dispatcher = getProxyAgent(cfg.proxyUrl);

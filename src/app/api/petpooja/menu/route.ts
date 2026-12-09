@@ -1,5 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getSyncedMenu, PetpoojaMenuPayload, saveSyncedMenu } from '@/lib/petpooja';
+import {
+  getHybridWebsiteMenuAsync,
+  getSyncedMenuAsync,
+  PetpoojaMenuPayload,
+  saveSyncedMenuAsync,
+} from '@/lib/petpooja';
 
 /**
  * Petpooja Menu Push Webhook
@@ -9,7 +14,7 @@ import { getSyncedMenu, PetpoojaMenuPayload, saveSyncedMenu } from '@/lib/petpoo
 export async function POST(req: NextRequest) {
   try {
     const payload = (await req.json()) as PetpoojaMenuPayload;
-    saveSyncedMenu(payload);
+    await saveSyncedMenuAsync(payload);
 
     console.log(
       '[Petpooja Menu Push]',
@@ -71,8 +76,13 @@ export async function POST(req: NextRequest) {
 /**
  * Inspect the last pushed Petpooja menu & item/variation/addon/tax IDs.
  */
-export async function GET() {
-  const menu = getSyncedMenu();
+export async function GET(req: NextRequest) {
+  if (req.nextUrl.searchParams.get('format') === 'website') {
+    const categories = await getHybridWebsiteMenuAsync();
+    return NextResponse.json({ categories });
+  }
+
+  const menu = await getSyncedMenuAsync();
   if (!menu) {
     return NextResponse.json({
       synced: false,
