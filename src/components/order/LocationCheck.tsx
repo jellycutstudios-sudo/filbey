@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { DeliveryInfo } from '@/context/CartContext';
 import LocationSelectModal from './LocationSelectModal';
 import { SavedAddress, getActiveRegisteredPhone, RESTAURANT_COORDS } from '@/utils/addressStorage';
+import { isRestaurantOpen } from '@/utils/restaurantHours';
 
 // Restaurant anchor point (Exact Google Maps location)
 const RESTAURANT = RESTAURANT_COORDS;
@@ -26,9 +27,7 @@ function getDeliveryFee(km: number): number | null {
 }
 
 function isOpen(): boolean {
-  const now = new Date();
-  const totalMins = now.getHours() * 60 + now.getMinutes();
-  return totalMins >= 11 * 60 + 30 && totalMins <= 23 * 60 + 30;
+  return isRestaurantOpen();
 }
 
 type Status = 'idle' | 'loading' | 'success' | 'out-of-range' | 'denied' | 'manual-confirm';

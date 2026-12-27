@@ -33,7 +33,7 @@ const faqJsonLd = {
       name: 'What are your opening hours?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'We are open every day from Monday to Sunday, 11:30 AM to 11:30 PM.',
+        text: 'We are open every day from Monday to Sunday, 11:30 AM to 12:00 AM.',
       },
     },
     {
@@ -159,7 +159,7 @@ export default function Home() {
         text: restaurantStatus.isOpen ? restaurantStatus.label : 'Closed · Opens at 11:30 AM',
         iconColor: restaurantStatus.isOpen ? 'text-emerald-400' : 'text-amber-300'
       }
-    : { icon: 'schedule', text: 'Open Daily 11:30 AM – 11:30 PM', iconColor: 'text-white/80' };
+    : { icon: 'schedule', text: 'Open Daily 11:30 AM – 12:00 AM', iconColor: 'text-white/80' };
   const TICKER_ITEMS = [...TICKER_ITEMS_BASE, hoursTickerItem];
   const tickerItems = [...TICKER_ITEMS, ...TICKER_ITEMS];
 
@@ -492,7 +492,7 @@ export default function Home() {
                     "name": "What are Filbey's opening hours?",
                     "acceptedAnswer": {
                       "@type": "Answer",
-                      "text": "Filbey is open 7 days a week from Monday to Sunday, 11:30 AM to 11:30 PM."
+                      "text": "Filbey is open 7 days a week from Monday to Sunday, 11:30 AM to 12:00 AM."
                     }
                   },
                   {

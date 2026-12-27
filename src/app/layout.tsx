@@ -155,7 +155,7 @@ const restaurantJsonLd = {
         "Sunday",
       ],
       opens: "11:30",
-      closes: "23:30",
+      closes: "00:00",
     },
   ],
   aggregateRating: {

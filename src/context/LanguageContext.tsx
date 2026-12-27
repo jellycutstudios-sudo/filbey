@@ -170,7 +170,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'home.faqQ2': 'Is the meat Halal certified?',
     'home.faqA2': 'Yes, our chicken and all meat preparations are 100% Halal certified.',
     'home.faqQ3': 'What are your opening hours?',
-    'home.faqA3': 'We are open every day from Monday to Sunday, 11:30 AM to 11:30 PM.',
+    'home.faqA3': 'We are open every day from Monday to Sunday, 11:30 AM to 12:00 AM.',
     'home.faqQ4': 'Do you offer vegetarian options?',
     'home.faqA4': 'Absolutely! We have dedicated vegetarian options across our menu including Veg Burgers, Paneer Wraps, and Veg Nuggets.',
 
@@ -214,7 +214,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     // Footer
     'footer.tagline': '“A Little Crunch. A Lot of Comfort!”',
     'footer.openingHours': 'Opening Hours',
-    'footer.monSun': 'Mon - Sun: 11:30 AM - 11:30 PM',
+    'footer.monSun': 'Mon - Sun: 11:30 AM - 12:00 AM',
     'footer.copyright': '© 2026 Filbey Fried Chicken & Burgers Chennai. All Rights Reserved.',
     'footer.madeWith': 'Made with love by',
     'footer.location': 'Perungudi, OMR — Chennai',
@@ -264,7 +264,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'home.faqQ2': 'இறைச்சி ஹலால் சான்றளிக்கப்பட்டதா?',
     'home.faqA2': 'ஆம், எங்களது சிக்கன் மற்றும் அனைத்து இறைச்சி தயாரிப்புகளும் 100% ஹலால் சான்றளிக்கப்பட்டவை.',
     'home.faqQ3': 'உங்கள் உணவகம் திறந்திருக்கும் நேரங்கள் என்ன?',
-    'home.faqA3': 'நாங்கள் திங்கள் முதல் ஞாயிறு வரை அனைத்து நாட்களும் காலை 11:30 மணி முதல் இரவு 11:30 மணி வரை திறந்துள்ளோம்.',
+    'home.faqA3': 'நாங்கள் திங்கள் முதல் ஞாயிறு வரை அனைத்து நாட்களும் காலை 11:30 மணி முதல் நள்ளிரவு 12:00 மணி வரை திறந்துள்ளோம்.',
     'home.faqQ4': 'சைவம் சாப்பிடுபவர்களுக்கான உணவுகள் உள்ளனவா?',
     'home.faqA4': 'ஆம், நிச்சயமாக! எங்களது மெனுவில் வெஜ் பர்கர்கள், பனீர் ரேப்ஸ் மற்றும் வெஜ் நக்கெட்ஸ் உள்ளிட்ட சைவ உணவுகள் உள்ளன.',
 
@@ -308,7 +308,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     // Footer
     'footer.tagline': '“கொஞ்சம் மொறுமொறுப்பு. நிறைய திருப்தி!”',
     'footer.openingHours': 'திறந்திருக்கும் நேரங்கள்',
-    'footer.monSun': 'திங்கள் - ஞாயிறு: காலை 11:30 - இரவு 11:30',
+    'footer.monSun': 'திங்கள் - ஞாயிறு: காலை 11:30 - நள்ளிரவு 12:00',
     'footer.copyright': '© 2026 ஃபில்பே ஃபிரைடு சிக்கன் & பர்கர்ஸ் சென்னை. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.',
     'footer.madeWith': 'அன்புடன் உருவாக்கியவர்',
     'footer.location': 'பெருங்குடி, OMR — சென்னை',

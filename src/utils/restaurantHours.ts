@@ -1,6 +1,6 @@
 /**
  * Filbey Restaurant Hours Utility
- * Open: 11:30 AM – 11:30 PM IST, every day
+ * Open: 11:30 AM – 12:00 AM IST, every day
  */
 
 export interface OpenStatus {
@@ -17,8 +17,8 @@ export interface OpenStatus {
 
 const OPEN_HOUR = 11;
 const OPEN_MINUTE = 30;
-const CLOSE_HOUR = 23;
-const CLOSE_MINUTE = 30;
+const CLOSE_HOUR = 24;
+const CLOSE_MINUTE = 0;
 
 /** Returns the current time in IST as { hours, minutes } */
 export function getISTTime(): { hours: number; minutes: number } {
@@ -68,7 +68,7 @@ export function getRestaurantStatus(): OpenStatus {
     if (minutesUntilChange <= 60) {
       label = `Open · Closes in ${minutesUntilChange} min`;
     } else {
-      label = `Open Now · Closes at 11:30 PM`;
+      label = `Open Now · Closes at 12:00 AM`;
     }
 
     return {
@@ -101,7 +101,7 @@ export function isRestaurantOpen(): boolean {
 export function getAvailableDeliverySlots(): string[] {
   const { hours, minutes } = getISTTime();
   const nowMins = hours * 60 + minutes;
-  const isLateNight = nowMins >= 23 * 60 + 30 || nowMins < 4 * 60;
+  const isLateNight = nowMins < 4 * 60;
   const dayPrefix = isLateNight ? 'Tomorrow' : 'Today';
 
   const defaultSlots = [
